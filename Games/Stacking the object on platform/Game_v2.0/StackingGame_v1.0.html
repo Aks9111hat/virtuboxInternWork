@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhysicsJS Game</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+        }
+
+        #viewport {
+            display: block;
+            width: 100vw;
+            height: 100vh;
+            background-color: #f0f0f0;
+        }
+
+        #score {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            font-size: 24px;
+        }
+    </style>
+    <script src="https://cdn.rawgit.com/wellcaffeinated/PhysicsJS/v0.7.0/dist/physicsjs-full.min.js"></script>
+</head>
+
+<body>
+    <canvas id="viewport"></canvas>
+    <div id="score">Score: 0</div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Initialize PhysicsJS
+            Physics(function (world) {
+                // Create a renderer
+                var renderer = Physics.renderer('canvas', {
+                    el: 'viewport',
+                    width: window.innerWidth,
+                    height: window.innerHeight,
+                    meta: false // don't display meta data
+                });
+                world.add(renderer);
+
+                // Define some constants
+                const platformWidth = window.innerWidth * 0.75;
+                const platformHeight = 40;
+                const platformY = window.innerHeight - platformHeight;
+                const boxWidth = 20;
+                const boxHeight = 30;
+                const moveSpeed = 1;
+                let score = 0;
+                let gameInterval;
+                let gameDuration = 120000; // 2 minutes
+
+                // Create the platform
+                const platform = Physics.body('rectangle', {
+                    x: window.innerWidth / 2,
+                    y: platformY,
+                    width: platformWidth,
+                    height: platformHeight,
+                    treatment: 'static',
+                    styles: {
+                        fillStyle: '#3498db'
+                    }
+                });
+                world.add(platform);
+                console.log("Platform created");
+
+                // Function to create a moving box
+                function createMovingBox() {
+                    let direction = 1;
+                    const box = Physics.body('rectangle', {
+                        x: boxWidth / 2,
+                        y: 50,
+                        width: boxWidth,
+                        height: boxHeight,
+                        vx: moveSpeed * direction,
+                        restitution: 0.3,
+                        styles: {
+                            fillStyle: '#e74c3c'
+                        }
+                    });
+
+                    world.on('step', function () {
+                        if (box.state.pos.x > window.innerWidth - boxWidth / 2 || box.state.pos.x < boxWidth / 2) {
+                            direction *= -1;
+                            box.state.vel.x = moveSpeed * direction;
+                        }
+                    });
+
+                    world.add(box);
+                    console.log("Moving box created");
+
+                    // Make the box fall when the canvas is clicked
+                    document.addEventListener('click', function handleClick() {
+                        box.state.vel.x = 0;
+                        box.state.vel.y = 1;
+                        document.removeEventListener('click', handleClick);
+                        createMovingBox(); // Create a new box
+                    });
+
+                    return box;
+                }
+
+                // Start the game with the first box
+                createMovingBox();
+
+                // Step the world
+                Physics.util.ticker.on(function (time) {
+                    world.step(time);
+                });
+
+                // Render the world
+                world.on('step', function () {
+                    world.render();
+                });
+
+                // Start the ticker
+                Physics.util.ticker.start();
+                console.log("Ticker started");
+
+                // Redraw on window resize
+                window.addEventListener('resize', function () {
+                    renderer.el.width = window.innerWidth;
+                    renderer.el.height = window.innerHeight;
+                    platform.state.pos.set(window.innerWidth / 2, platformY);
+                });
+
+                // Score update and game logic
+                function updateScore() {
+                    const objects = world.find({ treatment: 'dynamic' });
+                    const heights = objects.map(obj => obj.state.pos.y).sort((a, b) => a - b);
+                    const stackCount = heights.reduce((count, y, index) => {
+                        if (index === 0 || y - heights[index - 1] > boxHeight) {
+                            return count + 1;
+                        }
+                        return count;
+                    }, 0);
+
+                    score = stackCount;
+                    document.getElementById('score').innerText = `Score: ${score}`;
+                }
+
+                setInterval(updateScore, 1000);
+
+                // End the game after 2 minutes
+                setTimeout(() => {
+                    Physics.util.ticker.stop();
+                    alert(`Game Over! Your score is ${score}`);
+                }, gameDuration);
+            });
+        });
+    </script>
+</body>
+
+</html>

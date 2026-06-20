@@ -1,0 +1,82 @@
+<!-- bearerToken:-AAAAAAAAAAAAAAAAAAAAAO6cuQEAAAAAaSLN3GdIsIuopvlM%2F6ogyZJQ1w8%3DqdZkUJOXuC81Ea9s7GEMBk1YToSqeELY6ZDJzJatf2YMGTpjl2
+
+ Access Token:-1768496419436949504-H87Wv909vO5AaNopPcSHKAYCO3TfK5
+
+ Access Token secret:- C8IIN7prUHpHlXqG1CNCKiP3HGqabPa5nJddYf7MHPG7X
+
+ Api key:-apSMYaHCGwaN6tF03KH42QKUp
+
+ Api key  secret:-HQbeWOhBaKtOCYoKPhaK7ygb3PU408G9bkThyEiejpmms9BjPQ
+
+
+ base64:-MEZhME42NDdTaGdKeUdDdkZlcUQ2QzY5bzpOaXFLWEM3UndGWFNVUmxqMTBTUnR4RTFDOE82cHFVMWJqMm8xMk9LTlYyTE5JRXkyNw==
+
+ {
+    "token_type": "bearer",
+    "access_token": "AAAAAAAAAAAAAAAAAAAAAM8yswEAAAAAlCRCxb1JcwrQ5WG5eRoLl%2BeVG5c%3DNMNnFZZcG3O7ujPEsSTfGIISGyUOqvWElQ51tWMivVzbT53VDJ"
+}
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Twitter Hashtag Tweets</title>
+</head>
+
+<body>
+    <label for="hashtagInput">Enter Hashtag:</label>
+    <input type="text" id="hashtagInput">
+    <button onclick="getHashtagTweets()">Get Hashtag Tweets</button>
+
+    <div id="tweets-container"></div>
+
+    <script>
+        const bearerToken = 'AAAAAAAAAAAAAAAAAAAAAM8yswEAAAAAufzvwWW2GfItzR7wRwJjHi%2F486I%3DrrjOzIMSuJTCPIkFY3ZzRZuF3SNuJTQWy1SZdkeaNAB7WVMmQM'; // Replace with your Twitter API bearer token
+
+        function getHashtagTweets() {
+            const hashtagInput = document.getElementById('hashtagInput');
+            const hashtag = hashtagInput.value;
+
+            fetch(`https://api.twitter.com/2/tweets/search/recent?query=%23${hashtag}`, {
+                headers: {
+                    'Authorization': `Bearer ${bearerToken}`
+                }
+            })
+                .then(response => response.json())
+                .then(data => {
+                    displayHashtagTweets(data);
+                })
+                .catch(error => {
+                    console.error('Error fetching Twitter hashtag tweets:', error);
+                });
+        }
+
+        function displayHashtagTweets(data) {
+            const tweetsContainer = document.getElementById('tweets-container');
+            tweetsContainer.innerHTML = ''; // Clear previous content
+
+            if (data.errors) {
+                tweetsContainer.innerHTML = `<p>Error: ${data.errors[0].detail}</p>`;
+            } else {
+                if (data.data && data.data.length > 0) {
+                    data.data.forEach(tweet => {
+                        const tweetElement = document.createElement('div');
+                        tweetElement.innerHTML = `
+              <p><strong>Username:</strong> ${tweet.author_id}</p>
+              <p><strong>Timestamp:</strong> ${tweet.created_at}</p>
+              <p>${tweet.text}</p>
+            `;
+                        tweetsContainer.appendChild(tweetElement);
+                    });
+                } else {
+                    tweetsContainer.innerHTML = '<p>No tweets found for the specified hashtag.</p>';
+                }
+            }
+        }
+    </script>
+</body>
+
+</html>

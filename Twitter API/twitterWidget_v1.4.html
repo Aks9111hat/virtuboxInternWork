@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Twitter Hashtag Timeline Widget</title>
+</head>
+
+<body>
+    <h1>Twitter Hashtag Timeline Widget</h1>
+
+    <!-- Container for the timeline widget -->
+    <div id="timelineWidgetContainer"></div>
+
+    <!-- Include Twitter Widgets JavaScript -->
+    <script async src="https://platform.twitter.com/widgets.js"></script>
+
+    <script>
+        // Function to create and customize the hashtag timeline widget
+        setTimeout(() => {
+            function createHashtagTimelineWidget() {
+                // Specify the hashtag to search for
+                var searchTerm = '#travel';
+
+                // Create the timeline widget options
+                var timelineWidget = {
+                    sourceType: "profile",
+                    screenName: "virtubox_io" // Specify the hashtag to search for
+                    // lang: 'en',             // Language of the widget
+                    // width: '400',           // Width of the widget
+                    // height: '600',          // Height of the widget
+                    // theme: 'light',         // Theme of the widget (light or dark)
+                    // border_color: '#ffffff',// Border color of the widget
+                    // link_color: '#1DA1F2'   // Link color of the widget
+                };
+                var timelineWidgetOptions = {
+                    lang: 'en',             // Language of the widget
+                    width: '400',           // Width of the widget
+                    height: '600',          // Height of the widget
+                    theme: 'light',         // Theme of the widget (light or dark)
+                    border_color: '#ffffff',// Border color of the widget
+                    link_color: '#1DA1F2'   // Link color of the widget
+
+                }
+
+                // Create the timeline widget
+                twttr.ready(function (twttr) {
+                    console.log(twttr.widgets);
+                    twttr.widgets.createTimeline(
+                        timelineWidget,
+                        document.getElementById('timelineWidgetContainer'),
+                        timelineWidgetOptions
+                    ).then(function (el) {
+                        console.log("Timeline widget created.");
+                    }).catch(function (err) {
+                        console.error("Error creating timeline widget:", err);
+                    });
+                    console.log(twttr.widgets);
+
+                });
+                // twttr.widgets.createTimeline(
+                //     timelineWidget,
+                //     document.getElementById('timelineWidgetContainer'),
+                //     timelineWidgetOptions
+                // ).then(function (el) {
+                //     console.log("Timeline widget created.");
+                // }).catch(function (err) {
+                //     console.error("Error creating timeline widget:", err);
+                // });
+            }
+
+            // Call the function to create the hashtag timeline widget
+            createHashtagTimelineWidget();
+        }, 5000)
+
+    </script>
+</body>
+
+</html>

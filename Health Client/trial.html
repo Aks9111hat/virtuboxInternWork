@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.5.3/dist/css/bootstrap.min.css"
+        integrity="sha384-TX8t27EcRE3e/ihU7zmQxVncDAy5uIKz4rEkgIXeMed4M0jlfIDPvg6uqKI2xXr2" crossorigin="anonymous">
+
+    <!-- Bootstrap Bundle JS (includes Popper) -->
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.0/jquery.min.js"> </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"
+        integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+
+
+    <title>Document</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .container {
+            max-width: 1080px;
+            max-height: 1920px;
+            width: 100vw;
+            height: 100vh;
+            margin: 0;
+            padding: 0;
+        }
+
+        .div1 {
+            height: 100vh;
+            position: relative;
+        }
+
+        #myVideo {
+            object-fit: contain;
+            width: 100%;
+            height: 100%;
+        }
+
+        .div2 {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .card_div_1 {
+            width: 87vw;
+            height: 28vh;
+            position: absolute;
+            top: 25%;
+            box-shadow: 5px 10px 18px;
+            border: 1px solid;
+        }
+
+        .card_div_1 #myVideo1,
+        #myVideo2 {
+            object-fit: cover;
+            width: 100%;
+            height: 28vh;
+        }
+
+        /* #myslide {
+            object-fit: cover;
+            width: 100%;
+            height: 100%;
+        } */
+
+        .carousel-inner .carousel-item {
+            height: 100%;
+        }
+
+        .slideImg {
+            object-fit: cover;
+            width: 100%;
+            height: 100%;
+        }
+
+        .heading {
+            width: 80vw;
+
+            position: absolute;
+            top: 15%;
+            left: 9%;
+        }
+
+        #Aviva {
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: center;
+            font-family: "Source Sans Pro";
+        }
+
+        #scanButton {
+            width: 44vw;
+            height: 7vh;
+            position: absolute;
+            top: 63%;
+            border-radius: 20px;
+            background: #ffd900;
+            font-size: 2rem;
+
+            text-align: center;
+            font-weight: 600;
+            position: absolute;
+        }
+
+        #div2BottomImg {
+
+            width: 100vw;
+            height: 20vh;
+            position: absolute;
+            bottom: 0%;
+        }
+
+        .heart {
+            width: 15vw;
+            height: 10.5vh;
+            position: absolute;
+            top: 4%;
+            object-fit: contain;
+        }
+
+        .dot {
+            height: 20px;
+            width: 20px;
+            margin: 0 2px;
+            background-color: #bbb;
+            border-radius: 50%;
+            display: inline-block;
+            transition: background-color 0.6s ease;
+            text-align: center;
+
+        }
+
+        #dotIndicator {
+            position: absolute;
+            top: 57%;
+        }
+
+        .fade {
+            animation-name: fade;
+            animation-duration: 1.5s;
+        }
+
+        #mySlides {
+            width: 100%;
+            height: 100%;
+        }
+
+        .active {
+            background-color: #717171;
+        }
+
+        .div3 {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            gap: 10px;
+            overflow: hidden !important;
+        }
+
+        #camraInstruction {
+            color: #ffffff;
+            font-size: 1.5rem;
+            font-weight: 600;
+            padding-left: 1.5rem;
+            padding-right: 1.5rem;
+        }
+
+        .camraFrame {
+            width: 74.5vw;
+            height: 74.5vw;
+            border-radius: 50%;
+            border: 7px dashed #FFFFFF;
+            padding-top: 5px;
+            padding-bottom: 5px;
+            background: plum;
+            overflow: hidden !important;
+
+        }
+
+        .camraFrame #videoElement {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+
+        }
+
+
+        #startButton {
+            width: 20vw;
+            height: 20vw;
+            border-radius: 50%;
+            border: 5px solid white;
+            background: #a94545;
+            /* position: absolute;
+            top: 78%;
+            left: 50%;
+            transform: translate(-50%, -50%); */
+        }
+
+
+        #startCamraIns {
+
+            font-size: 2rem;
+            font-weight: 500;
+            font-family: "poppins";
+            text-align: center;
+            color: #ffffff;
+            /* position: absolute;
+            top: 90%;
+            transform: translate(-50%, -50%);
+            left: 50%; */
+        }
+
+        .heart_img {
+            width: 15vw;
+            height: 10.5vh;
+        }
+
+
+        .div4_form {
+            width: 55vw;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .div4_form input {
+            width: 71vw;
+            height: 7vh;
+            border-radius: 8px;
+            border: 1px solid #8E8E8E;
+        }
+
+        #div4_next_btn,
+        #div4_next_btn1 {
+            width: 44vw;
+            height: 7vh;
+            border-radius: 10px;
+            background: #ffd900;
+            font-size: 2rem;
+            text-align: center;
+            font-weight: 500;
+            color: #1655A6;
+            margin-top: 20px;
+        }
+
+        .my-3 {
+            margin-top: 20px;
+        }
+
+        input[type="number"] {
+
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+
+        input[type="number"]:focus {
+            outline: none;
+            border-color: #007bff;
+            box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+        }
+
+        .div_6 {
+            height: 100vh;
+        }
+
+        .gender-selection {
+            display: flex;
+            justify-content: center;
+        }
+
+        .gender-option {
+            margin: 10px;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .gender-icon {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: 2px solid transparent;
+        }
+
+        .checkmark {
+            width: 30px;
+            height: 30px;
+            object-fit: cover;
+            position: absolute;
+            top: 4px;
+            right: 4px;
+            display: none;
+        }
+
+        .selected .gender-icon {
+            border-color: #00B238;
+            /* Change color as needed */
+        }
+
+        .selected .checkmark {
+            display: block;
+        }
+
+        .div_7 {
+            height: 100vh;
+            width: 100vw;
+        }
+
+        .guidelines_img {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            /* 2 items per row */
+            gap: 2rem;
+            justify-content: center;
+            /* Center grid items if they don't fill the full width */
+        }
+
+        .guidelines_img img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="div1" id="div_1">
+            <video autoplay muted loop id="myVideo">
+                <source src="https://static.virtubox.io/project/file/20240306-091457-yug2-aviva-vid.mp4"
+                    type="video/mp4" />
+            </video>
+        </div>
+        <div class="div2" id="div_2" style="display: none;">
+            <img src="https://static.virtubox.io/project/file/20240306-095135-wdjm-heart-png.png" class="heart" />
+            <div class="heading">
+                <h2 id="Aviva">Aviva Health Kiosk</h2>
+            </div>
+            <div class="card card_div_1">
+                <div class="mySlides ">
+                    <video autoplay muted loop id="myVideo1">
+                        <source src="https://static.virtubox.io/project/file/20240310-105356-2jqy-videoplayback-29.webm"
+                            type="video/webm">
+                    </video>
+                </div>
+                <div class="mySlides ">
+                    <video autoplay muted loop id="myVideo2">
+                        <source src="" type="video/webm">
+                    </video>
+                </div>
+            </div>
+
+            <div style="text-align:center" id="dotIndicator">
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+            </div>
+
+
+            <button class="btn" id="scanButton">Scan Start</button>
+            <img src="https://static.virtubox.io/project/file/20240307-074925-tf5w-aviva-png.png" id="div2BottomImg" />
+        </div>
+        <div class="div3 bg-dark " id="div_3" style="display: none;">
+            <div class="text-center">
+                <p id="camraInstruction">
+                    Position full face and forehead inside the circle Once ready
+                    ,press the ‘record button. Do not Speak or move while recording is
+                    in progress
+                </p>
+            </div>
+            <div class="camraFrame my-5">
+                <video id="videoElement" autoplay></video>
+            </div>
+            <button id="startButton" class="my-4"></button>
+            <p id="startCamraIns">Press the Record button</p>
+        </div>
+        <!-- <div class="d-flex w-100 vh-100 justify-content-center align-items-center">
+                <br/>
+            
+        </div> -->
+        <div class="d-none flex-column w-100 vh-100 justify-content-center align-items-center div_4" id="div_4">
+            <img src="https://static.virtubox.io/project/file/20240306-095135-wdjm-heart-png.png"
+                class="img-responsive my-3" style="max-height: 10vh; width: 20vw;" />
+            <p class="my-1 d-flex " style="font-size: 1rem; font-weight: 600;  text-align: center; padding: 1rem;">
+                Welcome to Aviva Health Kiosk. Prepare to be amazed by what we have in store for you</p>
+            <img src="https://static.virtubox.io/project/file/20240308-061044-ybcv-slide-4-png.png" alt=""
+                class="img-responsive my-3" style="max-width: 90%;">
+            <h1 style="text-align: center; font-size: 2rem; font-weight: 500; color: #0E586C; padding-left: 1rem; padding-right: 1rem;"
+                class="my-3">Bone density peaks by <span style="color: #FFD900;">30,</span> impacting <span
+                    style="color: #FFD900;">fracture</span> risk later in life.</h1>
+            <div class="div4_form my-3">
+                <p style="font-size: 1.5rem; font-weight: 500;">What’s your age?</p>
+                <input type="number" id="age" name="age">
+            </div>
+            <button class="btn btn-primary my-3" id="div4_next_btn">Next</button>
+            <div class="my-3">
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+            </div>
+        </div>
+        <div class="d-none justify-content-center align-items-center flex-column div_6" id="div_6">
+            <img src="https://static.virtubox.io/project/file/20240306-095135-wdjm-heart-png.png"
+                class="img-responsive my-4" style="max-height: 10vh; width: 20vw;" />
+            <p class="my-3 px-4" style="font-size: 1.5rem; font-weight: 500;text-align: center;">Splendid! One last step
+                before you start the amazing Aviva health scan journey</p>
+            <p class="my-3" style="font-size: 2rem; font-weight: 700; ">What’s your Gender?</p>
+            <div class="gender-selection my-4">
+                <div class="gender-option" id="male" onclick="selectGender('male')">
+                    <img src="https://static.virtubox.io/project/file/20240310-124927-g899-ellipse-18.png" alt="Male"
+                        class="gender-icon">
+                    <img src="https://static.virtubox.io/project/file/20240310-131111-qjqk-check-2.png" alt="Checkmark"
+                        class="checkmark">
+                </div>
+                <div class="gender-option" id="female" onclick="selectGender('female')">
+                    <img src="https://static.virtubox.io/project/file/20240310-124842-dj65-ellipse-19.png" alt="Female"
+                        class="gender-icon">
+                    <img src="https://static.virtubox.io/project/file/20240310-131111-qjqk-check-2.png" alt="Checkmark"
+                        class="checkmark">
+                </div>
+            </div>
+
+            <button class="btn btn-primary my-3" id="div4_next_btn1">Next</button>
+            <div class="my-3" style="text-align: center;">
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+            </div>
+        </div>
+        <div class="div_7 d-flex justify-content-center align-items-center flex-column">
+            <h1>Guidelines</h1>
+            <div class="guidelines_img ">
+                <div class="col-md-6">
+                    <img src="https://static.virtubox.io/project/file/20240311-074244-eto8-img-1.png" alt="">
+                </div>
+                <div class="col-md-6">
+                    <img src="https://static.virtubox.io/project/file/20240311-074403-mfgp-img-2.png" alt="">
+                </div>
+
+
+            </div>
+        </div>
+
+
+
+
+
+    </div>
+    <script>
+        document.getElementById("myVideo").addEventListener("click", function () {
+            document.getElementById("div_1").style.display = "none";
+            document.getElementById("div_2").style.display = "flex";
+            document.getElementById("div_3").style.display = "none";
+            document.getElementById("div_4").classList.add("d-none");
+            document.getElementById("div_6").classList.add("d-none");
+
+        });
+        document.getElementById("scanButton").addEventListener("click", function () {
+            document.getElementById("div_1").style.display = "none";
+            document.getElementById("div_2").style.display = "none";
+            document.getElementById("div_3").style.display = "flex";
+            document.getElementById("div_4").classList.add("d-none");
+            document.getElementById("div_6").classList.add("d-none");
+
+        });
+        document.getElementById("startCamraIns").addEventListener("click", function () {
+            document.getElementById("div_1").style.display = "none";
+            document.getElementById("div_2").style.display = "none";
+            document.getElementById("div_3").style.display = "none";
+            document.getElementById("div_4").classList.add("d-flex");
+            document.getElementById("div_6").classList.add("d-none");
+        });
+        document.getElementById("div4_next_btn").addEventListener("click", function () {
+            document.getElementById("div_4").classList.remove("d-flex");
+
+            document.getElementById("div_6").classList.add("d-flex");
+
+        });
+
+
+
+        //     document.addEventListener("DOMContentLoaded", function () {
+        //     // Get all video elements
+        //     var videos = document.querySelectorAll(".mySlides video");
+        //     // Loop through each video and play it
+        //     videos.forEach(function (video) {
+        //         video.play();
+        //     });
+        // });
+
+        let slideIndex = 0;
+        showSlides(slideIndex);
+
+        function showSlides() {
+            let slides = document.getElementsByClassName("mySlides");
+            let dots = document.getElementsByClassName("dot");
+            if (slides.length === 0) return;
+
+
+            for (let i = 0; i < slides.length; i++) {
+                slides[i].style.display = "none";
+                if (slides[i].getElementsByTagName("video").length > 0) {
+                    slides[i].getElementsByTagName("video")[0].pause();
+                }
+            }
+
+            slideIndex++;
+            if (slideIndex > slides.length) { slideIndex = 1 }
+
+            for (let i = 0; i < dots.length; i++) {
+                dots[i].className = dots[i].className.replace(" active", "");
+            }
+
+            slides[slideIndex - 1].style.display = "block";
+            dots[slideIndex - 1].className += " active";
+            let currentVideo = slides[slideIndex - 1].getElementsByTagName("video")[0];
+            if (currentVideo) {
+                currentVideo.play();
+                currentVideo.onended = function () {
+                    showSlides();
+                };
+            }
+        }
+
+        window.onload = function () {
+            let initialVideo = document.querySelectorAll(".mySlides video")[0];
+            if (initialVideo) {
+                initialVideo.play();
+                initialVideo.onended = function () {
+                    showSlides();
+                };
+            }
+        };
+        // camra open accesss
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const video = document.getElementById('videoElement');
+            const startButton = document.getElementById('startButton');
+            const captureButton = document.getElementById('captureButton');
+            const camraFrame = document.querySelector('.camraFrame'); // Select the camera frame
+
+            let stream;
+            let mediaRecorder;
+
+            startButton.addEventListener('click', async () => {
+                try {
+                    stream = await navigator.mediaDevices.getUserMedia({ video: {} });
+                    video.srcObject = stream;
+                    captureButton.disabled = false;
+                    // Adjust the style to fix the video inside the camera frame
+                    camraFrame.style.overflow = 'hidden';
+                    camraFrame.style.borderRadius = '50%';
+                    camraFrame.style.border = '7px solid #FFFFFF';
+                    camraFrame.style.position = 'absolute';
+                    camraFrame.style.top = '31vh';
+                    camraFrame.style.left = '16vw';
+                } catch (err) {
+                    console.error('Error accessing camera:', err);
+                }
+            });
+
+            captureButton.addEventListener('click', () => {
+                const canvas = document.createElement('canvas');
+                canvas.width = video.videoWidth;
+                canvas.height = video.videoHeight;
+                canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
+                const imageUrl = canvas.toDataURL('image/jpeg');
+                // Do something with the captured image, like displaying it or sending it to a server
+                console.log('Captured image URL:', imageUrl);
+            });
+        });
+
+        // gender selection logix 
+        function selectGender(gender) {
+
+            const genderOptions = document.querySelectorAll('.gender-option');
+            genderOptions.forEach(option => {
+                option.classList.remove('selected');
+                option.querySelector('.checkmark').style.display = 'none';
+            });
+
+
+            const selectedOption = document.getElementById(gender);
+            selectedOption.classList.add('selected');
+            selectedOption.querySelector('.checkmark').style.display = 'block';
+        }
+
+    </script>
+</body>
+
+</html>

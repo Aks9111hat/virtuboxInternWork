@@ -1,0 +1,74 @@
+<!-- Client ID:- RDlHbWg3ekxFV3c2dWE0NFhNYjE6MTpjaQ -->
+<!-- Client Secret:- 6O_T9YI0n2aDSgsIo4PWA949iIiBMtguebCOh6-rl5HufOIrDt 
+ ...6O_T9YI0n2aDSgsIo4PWA949iIiBMtguebCOh6-rl5HufOIrDt-->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Twitter Hashtag Tweets</title>
+</head>
+
+<body>
+    <label for="hashtagInput">Enter Hashtag:</label>
+    <input type="text" id="hashtagInput">
+    <button onclick="getHashtagTweets()">Get Hashtag Tweets</button>
+    <div id="tweets-container"></div>
+    <script>
+        function getHashtagTweets() {
+            const hashtagInput = document.getElementById('hashtagInput');
+            const hashtag = hashtagInput.value;
+            const callbackName = 'myJsonpCallback';
+            const script = document.createElement('script');
+            script.src = `https://api.twitter.com/2/tweets/search/recent?query=%23${hashtag}&callback=${callbackName}`;
+            document.body.appendChild(script);
+
+            // Define your callback function
+            window[callbackName] = function (data) {
+                displayHashtagTweets(data);
+                delete window[callbackName];
+            };
+
+            // // Create a unique function name
+            // const callbackName = 'jsonpCallback_' + Date.now();
+
+            // // Define the callback function
+            // window[callbackName] = function (data) {
+            //     displayHashtagTweets(data);
+            //     delete window[callbackName]; // Clean up after the callback is executed
+            // };
+
+            // // Create a script element to make the JSONP request
+            // const script = document.createElement('script');
+            // script.src = `https://api.twitter.com/2/tweets/search/recent?query=%23${hashtag}&callback=${callbackName}`;
+            // document.body.appendChild(script);
+        }
+
+        function displayHashtagTweets(data) {
+            const tweetsContainer = document.getElementById('tweets-container');
+            tweetsContainer.innerHTML = ''; // Clear previous content
+
+            if (data.errors) {
+                tweetsContainer.innerHTML = `<p>Error: ${data.errors[0].detail}</p>`;
+            } else {
+                if (data.data && data.data.length > 0) {
+                    data.data.forEach(tweet => {
+                        const tweetElement = document.createElement('div');
+                        tweetElement.innerHTML = `
+              <p><strong>Username:</strong> ${tweet.author_id}</p>
+              <p><strong>Timestamp:</strong> ${tweet.created_at}</p>
+              <p>${tweet.text}</p>
+            `;
+                        tweetsContainer.appendChild(tweetElement);
+                    });
+                } else {
+                    tweetsContainer.innerHTML = '<p>No tweets found for the specified hashtag.</p>';
+                }
+            }
+        }
+    </script>
+</body>
+
+</html>

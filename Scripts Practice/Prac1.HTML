@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Example</title>
+    <style>
+         body {
+        background-image: url('background-image.jpg');
+        background-size: cover;
+        background-position: center;
+        font-family: Arial, sans-serif; /* Adding a fallback font */
+        margin: 0; /* Remove default margin */
+        padding: 10; /* Remove default padding */
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh; /* Make the body fill the viewport height */
+    }
+    form {
+        width: 50%;
+        max-width: 500px; /* Limiting the width of the form */
+        background-color: rgba(255, 255, 255, 0.8); /* Adding a semi-transparent white background */
+        padding: 20px;
+        border-radius: 10px;
+        height: 100vh;
+    }
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        textarea {
+            width: 100%;
+            padding: 8px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            box-sizing: border-box;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        input[type="submit"] {
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+
+<body>
+
+    <form id="myForm" onsubmit="submitForm(event)">
+        <div class="form-group">
+            <label for="firstName">First Name:</label>
+            <input type="text" id="firstName" name="firstName" required>
+        </div>
+        <div class="form-group">
+            <label for="middleName">Middle Name:</label>
+            <input type="text" id="middleName" name="middleName">
+        </div>
+        <div class="form-group">
+            <label for="lastName">Last Name:</label>
+            <input type="text" id="lastName" name="lastName" required>
+        </div>
+        <div class="form-group">
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required>
+        </div>
+        <div class="form-group">
+            <label for="phone">Phone Number:</label>
+            <input type="tel" id="phone" name="phone" required>
+        </div>
+        <div class="form-group">
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password" required>
+        </div>
+        <div class="form-group">
+            <label for="addressLine1">Address Line 1:</label>
+            <input type="text" id="addressLine1" name="addressLine1" required>
+        </div>
+        <div class="form-group">
+            <label for="addressLine2">Address Line 2:</label>
+            <input type="text" id="addressLine2" name="addressLine2">
+        </div>
+        <div class="form-group">
+            <label for="city">City:</label>
+            <input type="text" id="city" name="city" required>
+        </div>
+        <div class="form-group">
+            <label for="state">State:</label>
+            <input type="text" id="state" name="state" required>
+        </div>
+        <div class="form-group">
+            <label for="pincode">Pincode:</label>
+            <input type="text" id="pincode" name="pincode" required>
+        </div>
+        <div class="form-group">
+            <label for="message">Message (max 60 words):</label>
+            <textarea id="message" name="message" maxlength="600" required></textarea>
+        </div>
+        <input type="submit" value="Submit">
+    </form>
+
+    <script>
+        function submitForm(event) {
+            event.preventDefault(); // Prevent the form from submitting normally
+
+            // Your custom validation logic here
+
+            // Example: getting form values
+            const firstName = document.getElementById('firstName').value;
+            const middleName = document.getElementById('middleName').value;
+            const lastName = document.getElementById('lastName').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const password = document.getElementById('password').value;
+            const addressLine1 = document.getElementById('addressLine1').value;
+            const addressLine2 = document.getElementById('addressLine2').value;
+            const city = document.getElementById('city').value;
+            const state = document.getElementById('state').value;
+            const pincode = document.getElementById('pincode').value;
+            const message = document.getElementById('message').value;
+
+            // Example: sending form data to server
+            console.log("Form submitted with the following data:");
+            console.log("First Name:", firstName);
+            console.log("Middle Name:", middleName);
+            console.log("Last Name:", lastName);
+            console.log("Email:", email);
+            console.log("Phone:", phone);
+            console.log("Password:", password);
+            console.log("Address Line 1:", addressLine1);
+            console.log("Address Line 2:", addressLine2);
+            console.log("City:", city);
+            console.log("State:", state);
+            console.log("Pincode:", pincode);
+            console.log("Message:", message);
+
+            // You can send this data to your server using AJAX or any other method here
+        }
+    </script>
+ <script>
+     form.addEventListener('submit', (event) => {
+            event.preventDefault();
+
+            const formData = new FormData(form);
+
+            const firstName = formData.get('firstName');
+            const middleName = formData.get('middleName');
+            const lastName = formData.get('lastName');
+            const email = formData.get('email');
+            const phone = formData.get('phone');
+            const password = formData.get('password');
+            const addressLine1 = formData.get('addressLine1');
+            const addressLine2 = formData.get('addressLine2');
+            const city = formData.get('city');
+            const state = formData.get('state');
+            const pincode = formData.get('pincode');
+            const message = formData.get('message');
+
+
+
+            console.log("Form submitted with the following data:");
+            console.log("First Name:", firstName);
+            console.log("Middle Name:", middleName);
+            console.log("Last Name:", lastName);
+            console.log("Email:", email);
+            console.log("Phone:", phone);
+            console.log("Password:", password);
+            console.log("Address Line 1:", addressLine1);
+            console.log("Address Line 2:", addressLine2);
+            console.log("City:", city);
+            console.log("State:", state);
+            console.log("Pincode:", pincode);
+            console.log("Message:", message);
+
+
+
+        })
+ </script>
+</body>
+
+</html>

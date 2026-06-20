@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        clifford: '#da373d',
+                    }
+                }
+            }
+        }
+    </script>
+    <title>Tailwind CSS</title>
+    <style type="text/tailwindcss">
+        @layer utilities {
+          .content-auto {
+            content-visibility: auto;
+          }
+        }
+      </style>
+
+</head>
+
+<body>
+
+    <div class="w-full h-screen bg-amber-300">
+        <!--Card 1-->
+        <div class=" w-full lg:max-w-full lg:flex">
+            <div class="border-r border-b border-l  
+                    border-gray-400 lg:border-l-0  
+                    lg:border-t lg:border-gray-400 bg-white 
+                    \rounded-b lg:rounded-b-none lg:rounded-r 
+                    p-4 leading-normal">
+                <p class="text-gray-700 text-base">
+                    This Card is made using Tailwind CSS.
+                </p>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>

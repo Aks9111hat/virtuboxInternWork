@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quiz</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+    integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0%;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      margin: 0;
+      padding: 0;
+      width: 100vw;
+      height: 100vh;
+    }
+
+    .container {
+      width: 100vw;
+      height: 100vh;
+      padding: 0;
+      margin: 0;
+    }
+
+    .startPage {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      /* margin-top: 2rem; */
+      /* padding: 2rem; */
+      gap: 2rem;
+      background: url("https://static.virtubox.io/project/file/20240125-064851-rhvq-bg1.png");
+      background-position: center;
+      background-size: cover;
+      width: 100vw;
+      height: 100vh;
+      object-fit: cover;
+    }
+
+    .startPage h1 {
+      color: black;
+      font-size: 3rem;
+      font-weight: bold;
+      position: absolute;
+      top: 38%;
+    }
+
+
+
+    .startPage img {
+      object-fit: contain;
+      width: 40vw;
+      height: 30vh;
+      position: absolute;
+      top: 10%;
+    }
+
+    .startPage button {
+      width: 20vw;
+      height: 5vh;
+      background: #f3f309;
+      border: none;
+      border-radius: 10px;
+      color: black;
+      position: absolute;
+      top: 46%;
+    }
+
+    .startPage button span {
+      font-size: 1rem;
+      font-weight: bold;
+    }
+
+    #question {
+      font-size: 1.5rem;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .btn {
+      display: block;
+      width: 38vw;
+      height: auto;
+      padding: 7px;
+      margin-bottom: 10px;
+
+      border: none;
+      border-radius: 5px;
+      background: rgba(0, 0, 0, 0.4);
+      color: black;
+      cursor: pointer;
+      border: 1px 1px 4px grey;
+      color: black;
+      font-size: 0.7rem;
+      text-align: center;
+      transition: background-color 0.3s ease;
+    }
+
+    .btn:hover {
+      background: rgba(0, 0, 0, 0.4);
+    }
+
+
+    #next-btn {
+      margin-top: 20px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      background-color: #27ae60;
+      color: #fff;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    #next-btn:hover {
+      background-color: #219a52;
+    }
+
+    .container3 {
+      background: url("https://static.virtubox.io/project/file/20240125-064851-rhvq-bg1.png");
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
+      width: 100vw;
+      height: 100vh;
+      object-fit: cover;
+    }
+
+    .quiz {
+      display: flex;
+      position: absolute;
+      top: 30%;
+      align-items: center;
+      flex-direction: column;
+      width: 90%;
+      margin: auto;
+      padding-left: 104px;
+      box-sizing: border-box;
+    }
+
+    .quizResult {
+      width: 34vw;
+      left: 35vw;
+      right: 33vw;
+      top: 30vh;
+      padding: 10px;
+      background: #6F73B6;
+      border-radius: 30px;
+      text-align: center;
+      font-family: "Poppins", sans-serif;
+      position: absolute;
+      top: 41%;
+      gap: 10px;
+    }
+
+
+    .quizResult img {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      margin-bottom: 10px;
+      object-fit: cover;
+
+    }
+
+    .quizResult h1 {
+      color: #FFFFFF;
+      font-weight: bold;
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+    }
+
+    .quizResult p {
+      color: #FFFFFF;
+      font-weight: bold;
+      font-size: 1rem;
+      margin-bottom: 10px;
+    }
+
+    .reportContent {
+      font-size: 1.2rem;
+    }
+
+    .reportContent p {
+      margin-bottom: 10px;
+    }
+
+    .reportContent span {
+      font-weight: bold;
+    }
+
+    .correct {
+      background: #219a52;
+    }
+
+    .incorrect {
+      background: red;
+    }
+
+    .btn.correct:hover {
+      background: #219a52;
+    }
+
+    .btn.incorrect:hover {
+      background: red;
+    }
+
+    .btn2 {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      background-color: #27ae60;
+
+      color: #fff;
+
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .btn2:hover {
+      background-color: #219a52;
+      /* Darker green color on hover */
+    }
+
+    .MR.DIY {
+
+      -webkit-text-fill-color: red !important;
+      text-shadow: 2px 2px yellow !important;
+    }
+
+    .scanner_content {
+      position: absolute;
+      top: 5%;
+      left: 32%;
+      padding: 10px;
+      width: 40vw;
+      height: 30vh;
+      object-fit: cover;
+    }
+
+    .scanner_content img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .scanner_content p {
+      margin-top: 0rem;
+      margin-left: 1rem;
+      text-align: center;
+      font-size: 16px;
+      margin-right: 1rem;
+
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container" id="container2">
+    <div class="startPage">
+      <img src="https://static.virtubox.io/project/file/20240110-100801-cuow-image-8.png" alt="" />
+      <h1 class="MR.DIY" style="text-shadow: 2px 2px yellow; -webkit-text-fill-color: red;">MR.DIY Trivia</h1>
+
+      <button onclick="startQuizGame()"><span>Start Quiz</span></button>
+    </div>
+  </div>
+
+  <div class="container3" style="display: none" id="container3">
+    <div class="quiz" id="quiz">
+      <h2 id="question">Question goes here</h2>
+      <div id="answer-button">
+        <button class="btn">Answer 1</button>
+        <button class="btn">Answer 2</button>
+        <button class="btn">Answer 3</button>
+        <button class="btn">Answer 4</button>
+      </div>
+      <button id="next-btn">Next</button>
+    </div>
+    <div id="quizResult" style="display: none" class="quizResult-container">
+      <div class="scanner_content">
+        <img src="https://static.virtubox.io/project/file/20240208-104104-jnnn-qr.png" alt="">
+        <p>Scan, Follow & Access Exclusive MR.DIY Content and Offers</p>
+      </div>
+      <div class="quizResult">
+        <img id="emoji" />
+        <h1 id="heading"></h1>
+        <p id="para"></p>
+
+        <button class="btn2" onclick="playAgain() " id="resultBtn">Try Again</button>
+      </div>
+    </div>
+  </div>
+  <script>
+
+    let quizTimer;
+    let currentQuestions = [];
+
+    const allQuestions = [
+      {
+        question: "What does MR.DIY specialize in?",
+        options: [
+          "Household",
+          "Electrical",
+          "Home & Life Improvement Products",
+          "All of the Above",
+        ],
+        answer: "All of the Above",
+      },
+      {
+        question:
+          "How many products does MR.DIY offer across its 10 categories?",
+        options: ["5000", "10,000", "15,000+", "2,000"],
+        answer: "15,000+",
+      },
+      {
+        question: "In how many countries does MR.DIY have a presence?",
+        options: ["5", "8", "11", "9"],
+        answer: "11",
+      },
+      {
+        question: "How many stores does MR.DIY have globally?",
+        options: ["2500", "2000", "3500+", "1500"],
+        answer: "3500+",
+      },
+      {
+        question: "Which of the following is the category offered by MR.DIY?",
+        options: ["Jewelry", "Furnishing", "Toys", "All of the above"],
+        answer: "All of the above",
+      },
+      {
+        question: "In how many cities does MR.DIY have a presence in India?",
+        options: ["30", "50", "20", "10"],
+        answer: "50",
+      },
+      {
+        question:
+          "In the Home Furnishing category, what type of products can you find?",
+        options: ["Cushions", "Curtains", "Bedsheets", "All of the Above"],
+        answer: "All of the Above",
+      },
+      {
+        question:
+          "What is the total number of states in India where MR.DIY has stores?",
+        options: ["8", "5", "11", "7"],
+        answer: "11",
+      },
+      {
+        question:
+          "In the Gifts & Decorations category, what type of products can you find?",
+        options: [
+          "Wrapping Papers",
+          "Ribbons",
+          "Gift Boxes",
+          "All of the Above",
+        ],
+        answer: "All of the Above",
+      },
+      {
+        question: "How many total categories are offered by MR.DIY?",
+        options: ["8", "10", "5", "3"],
+        answer: "10",
+      },
+      {
+        question:
+          "In the car accessories category, what type of products can you find?",
+        options: [
+          "Car Sunshades",
+          "Car Mats",
+          "Air Fresheners",
+          "All of the Above",
+        ],
+        answer: "All of the Above",
+      },
+      {
+        question: "What is the tagline of MR.DIY?",
+        options: [
+          "Jo Bhi Ho Reason Aane ka, Mann Hoga Sab Le Jane Ka",
+          "Ek baar Aao, sab le jao",
+          "Baar Baar Aao, Sab Le Jao",
+          "Aao Ge Ek Baar, Aaoge Baar Baar",
+        ],
+        answer: "Jo Bhi Ho Reason Aane ka, Mann Hoga Sab Le Jane Ka",
+      },
+      {
+        question: "In the Toys category, what type of products can you find?",
+        options: [
+          "Toy Cars",
+          "Educational Toys",
+          "Soft Toys",
+          "All of the Above",
+        ],
+        answer: "All of the Above",
+      },
+      {
+        question: "How many total countries does MR.DIY operate in?",
+        options: ["8", "5", "11", "4"],
+        answer: "11",
+      },
+      {
+        question:
+          "What products do you find in the Household category at MR.DIY?",
+        options: [
+          "Housekeeping Products",
+          "Kitchenware",
+          "Storage & Organizers",
+          "All of the Above",
+        ],
+        answer: "All of the Above",
+      },
+      {
+        question:
+          "In the Stationery category, what type of products can you find?",
+        options: [
+          "Office Stationery Supply",
+          "School Stationery",
+          "Home Stationery",
+          "All of the Above",
+        ],
+        answer: "All of the Above",
+      },
+      {
+        question:
+          "What are the favorite product categories for kids in MR.DIY?",
+        options: ["Toys", "School Stationery", "Games", "All of the Above"],
+        answer: "All of the Above",
+      },
+      {
+        question: "What are the everyday use categories available at MR.DIY?",
+        options: [
+          "Car Accessories",
+          "Gardening",
+          "Pet Accessories",
+          "All of the Above",
+        ],
+        answer: "All of the Above",
+      },
+      {
+        question: "What are the unique categories available at MR.DIY?",
+        options: [
+          "Home Decor",
+          "Pet Accessories",
+          "Hardware",
+          "All of the Above",
+        ],
+        answer: "All of the Above",
+      },
+      {
+        question: "How many MR.DIY stores are there in India?",
+        options: ["100", "50", "175 +", "150"],
+        answer: "175 +",
+      },
+    ];
+
+    const questionElement = document.getElementById("question");
+    const answerButtons = document.getElementById("answer-button");
+    const nextButton = document.getElementById("next-btn");
+    const quizResult = document.getElementById("quizReport");
+    let currentQuestionIndex = 0;
+    let score = 0;
+
+    function startQuizGame() {
+      document.getElementById("container2").style.display = "none";
+      document.getElementById("container3").style.display = "block";
+      startQuiz();
+    }
+
+    function startQuiz() {
+      document.getElementById("container2").style.display = "none";
+      currentQuestionIndex = 0;
+      score = 0;
+      nextButton.innerHTML = "Next";
+      shuffleQuestions();
+      setQuestionsSubset();
+      showQuestion();
+      // startTimer();
+    }
+
+    function shuffleQuestions() {
+      allQuestions.sort(() => Math.random() - 0.5);
+    }
+
+    function setQuestionsSubset() {
+      // Take the first 5 questions from the shuffled array
+      currentQuestions = allQuestions.slice(0, 5);
+    }
+
+    function playAgain() {
+      startQuiz();
+      shuffleQuestions();
+      setQuestionsSubset();
+      showQuestion();
+
+      document.getElementById("quizResult").style.display = "none";
+      document.getElementById("quiz").style.display = "flex";
+    }
+
+    function showQuestion() {
+      resetState();
+      let currentQuestion = currentQuestions[currentQuestionIndex];
+      let questionNo = currentQuestionIndex + 1;
+      questionElement.innerHTML =
+        questionNo + ". " + " " + currentQuestion.question;
+      currentQuestion.options.forEach((option) => {
+        const button = document.createElement("button");
+        button.innerHTML = option;
+        button.classList.add("btn");
+        answerButtons.appendChild(button);
+        button.addEventListener("click", () =>
+          selectAnswer(option === currentQuestion.answer)
+        );
+      });
+    }
+
+    function resetState() {
+      nextButton.style.display = "none";
+      while (answerButtons.firstChild) {
+        answerButtons.removeChild(answerButtons.firstChild);
+      }
+    }
+
+    function selectAnswer(isCorrect) {
+      const selectedBtn = event.target;
+      if (isCorrect) {
+        selectedBtn.classList.add("correct");
+        score++;
+      } else {
+        selectedBtn.classList.add("incorrect");
+      }
+
+      Array.from(answerButtons.children).forEach((button) => {
+        if (
+          button.textContent === currentQuestions[currentQuestionIndex].answer
+        ) {
+          button.classList.add("correct");
+        }
+      });
+
+      nextButton.style.display = "block";
+    }
+
+    function quizReport() {
+      const heading = document.getElementById("heading");
+      const para = document.getElementById("para");
+      const img = document.getElementById("emoji");
+      const totalQuestions = currentQuestions.length;
+      const correctAnswers = score;
+      const incorrectAnswers = totalQuestions - correctAnswers;
+      const accuracy = ((correctAnswers / totalQuestions) * 100).toFixed(2);
+
+      if (accuracy <= 40) {
+
+        img.src =
+          "https://static.virtubox.io/project/file/20240208-053941-uv6n-giphy-1.gif";
+        heading.innerHTML = "oops";
+        para.innerHTML =
+          "Try again and become a MR.DIY Champ";
+      } else if (accuracy >= 40) {
+        img.src =
+          "https://static.virtubox.io/project/file/20240208-054953-9tw1-263a.gif";
+        heading.innerHTML = "Congratulations !!!";
+        para.innerHTML = " You are MR.DIY Champ ";
+        document.getElementById("resultBtn").innerHTML = "Go To Home";
+        document.getElementById("resultBtn").addEventListener("click", function (e) {
+          e.preventDefault();
+          VirtuBoxOpen('{"action":"category","id":52785}');
+
+
+          document.getElementById("container3").style.display = "none";
+        });
+        function VirtuBoxOpen(data) {
+          try {
+            VirtuBox.execute("open", data);
+          } catch (err) { }
+        }
+      }
+      document.getElementById("quiz").style.display = "none";
+      document.getElementById("quizResult").style.display = "block";
+    }
+    function handleNextButton() {
+      if (currentQuestionIndex < currentQuestions.length - 1) {
+        currentQuestionIndex++;
+        showQuestion();
+      } else {
+        quizReport();
+      }
+      event.preventDefault();
+    }
+    // nextButton.addEventListener("click", handleNextButton);
+    nextButton.addEventListener("click", (event) => {
+      if (currentQuestionIndex < currentQuestions.length) {
+        handleNextButton(event);
+      } else {
+      }
+    });
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Per_data</title>
+
+    <style>
+        * {
+            margin: 0;
+        }
+
+        .body1_2 {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background: url(https://static.virtubox.io/project/file/20240304-114812-tvdu-4238568.jpg);
+            background-size: cover;
+        }
+
+        .connect4 {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+
+        }
+
+        .board1_2 {
+            min-height: 60vmin;
+            width: 70vmin;
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            grid-template-rows: repeat(6, 1fr);
+            gap: 1em;
+            background: radial-gradient(rgb(60, 60, 255), rgb(255 47 255 / 60%));
+            padding: 1em;
+            border-radius: 5%;
+            border-style: solid;
+            border-top: none;
+            position: relative;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.7), 0 0 20px rgba(0, 0, 0, 0.7), 0 0 40px rgba(0, 0, 0, 0.7), 0 0 80px rgba(0, 0, 0, 0.7);
+            /* Neon glow effect */
+            animation: neonGlow_2 1.5s ease-in-out infinite alternate;
+            /* Neon glow animation */
+        }
+
+        @keyframes neonGlow_2 {
+            to {
+                box-shadow: 0 0 20px rgba(255, 255, 255, 0.7), 0 0 40px rgba(255, 255, 255, 0.7), 0 0 80px rgba(255, 255, 255, 0.7), 0 0 160px rgba(255, 255, 255, 0.7);
+                /* Adjust the glow effect as needed */
+            }
+        }
+
+        .cell {
+            height: 100%;
+            width: 100%;
+            border-radius: 50%;
+            background-color: #ecf0f1;
+            cursor: pointer;
+        }
+
+        .player1 {
+            background-color: #e74c3c;
+            box-shadow: 0 0 10px #e74c3c, 0 0 20px #e74c3c, 0 0 40px #e74c3c, 0 0 80px #e74c3c;
+            /* Neon glow effect */
+            animation: neonGlow_1 1.5s ease-in-out infinite alternate;
+        }
+
+        @keyframes neonGlow_1 {
+            to {
+                box-shadow: 0 0 20px #e74c3c, 0 0 40px #e74c3c, 0 0 80px #e74c3c, 0 0 160px #e74c3c;
+                /* Adjust the glow effect as needed */
+            }
+        }
+
+        .player2 {
+            background-color: #fbff05;
+            box-shadow: 0 0 10px #fbff05, 0 0 20px #fbff05, 0 0 40px #fbff05, 0 0 80px #fbff05;
+            /* Neon glow effect */
+            animation: neonGlow 1.5s ease-in-out infinite alternate;
+        }
+
+        @keyframes neonGlow {
+            to {
+                box-shadow: 0 0 20px #fbff05, 0 0 40px #fbff05, 0 0 80px #fbff05, 0 0 160px #fbff05;
+                /* Adjust the glow effect as needed */
+            }
+        }
+
+        #resetBtn {
+            margin-top: 1.5em;
+            font-weight: bold;
+            color: black;
+            background: linear-gradient(rgb(60, 60, 255), rgb(255, 47, 255));
+            border: none;
+            border-radius: 5px;
+            padding: 0.5em;
+            cursor: pointer;
+        }
+
+        #resetBtn:hover {
+            background: rgb(138, 138, 255);
+        }
+
+        .plyrturn {
+            margin-bottom: 2em;
+            font-size: xx-large;
+            text-align: center;
+            color: cornsilk;
+        }
+
+        .plyrData {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .info {
+            max-width: 600px;
+            margin-bottom: 20px;
+        }
+
+        #strtGame {
+            font-size: 16px;
+            padding: 10px 20px;
+            background-color: #3498db;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        #strtGame:hover {
+            background-color: #2980b9;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="body1_2">
+        <div class="plyrData">
+            <div class="info">
+                <p>Connect 4 is a classic game where two players take turns dropping colored discs into a 6x7 grid.
+                    Player 1 uses red
+                    discs, and Player 2 uses yellow discs. The objective is to connect four of your own discs in a row
+                    horizontally,
+                    vertically, or diagonally. Players have 20 seconds per move, and running out of time forfeits the
+                    turn. The neon glow
+                    effect highlights the current player's turn. The game ends when a player achieves the winning
+                    connection or when the
+                    board is full, resulting in a draw. Click "Reset Game" to start a new round and enjoy this
+                    strategic, fast-paced
+                    competition!</p>
+
+            </div>
+            <button id="strtGame" onclick="strtGme()">Start Game</button>
+
+        </div>
+        <div class="connect4" id="connect4" style="display: none;">
+            <div class="plyrturn" id="plyrturn"></div>
+            <div class="board1_2" id="board1_2"></div>
+            <button onclick="resetGame()" id="resetBtn">Reset Game</button>
+        </div>
+    </div>
+
+    <script>
+        const board = document.getElementById("board1_2");
+        const resetButton = document.querySelector("button");
+        const result = document.querySelector("#plyrturn");
+        const strt = document.querySelector(".plyrData")
+        const ROWS = 6;
+        const COLS = 7;
+        let gameWon = false;
+        let currentPlayer = 1;
+        let gameBoard = [];
+        let timer; // Timer variable
+        const moveTimeout = 20000; // 20 seconds
+        function createBoard() {
+            for (let row = 0; row < ROWS; row++) {
+                gameBoard[row] = [];
+                for (let col = 0; col < COLS; col++) {
+                    const cell = document.createElement("div");
+                    cell.classList.add("cell");
+                    cell.setAttribute("data-row", row);
+                    cell.setAttribute("data-col", col);
+                    cell.addEventListener("click", handleMove);
+                    board.appendChild(cell);
+                    gameBoard[row][col] = 0;
+                }
+            }
+        }
+
+        function handleMove(event) {
+            if (gameWon) {
+                return;
+            }
+
+            const col = parseInt(event.target.dataset.col);
+            const row = getEmptyRow(col);
+
+            if (row !== -1) {
+                clearTimeout(timer);
+                const cell = document.querySelector(`[data-row="${row}"][data-col="${col}"]`);
+                cell.classList.add(`player${currentPlayer}`);
+                gameBoard[row][col] = currentPlayer;
+
+                if (checkWin(row, col)) {
+                    gameWon = true;
+                    result.textContent = `Player ${currentPlayer} wins!`;
+                    // alert(`Player ${currentPlayer} wins!`);
+                    // setTimeout(() => {
+                    //     resetGame();
+                    // }, 5000)
+
+                    return;
+                }
+
+                if (checkDraw()) {
+                    gameWon = true;
+                    result.textContent = "It's a draw!";
+                    // alert("It's a draw!");
+                    // setTimeout(() => {
+                    //     resetGame();
+                    // }, 5000)
+                    return;
+                }
+                currentPlayer = 3 - currentPlayer; // Switch player (1 -> 2, 2 -> 1)
+                updateTurnDisplay();
+                startTimer(); // Start the timer for the next player's move
+
+            }
+        }
+        function startTimer() {
+            let remainingTime = 20;
+            result.innerHTML = `Player ${currentPlayer}'s turn (Time left: ${remainingTime} seconds)`;
+
+            timer = setInterval(() => {
+                remainingTime--;
+
+                if (remainingTime <= 0) {
+                    result.innerHTML = `Player ${currentPlayer} ran out of time!`;
+                    setTimeout(() => {
+                        window.location.reload();
+                        // resetGame();
+                    }, 5000)
+                } else {
+                    result.innerHTML = `Player ${currentPlayer}'s turn (Time left: ${remainingTime} seconds)`;
+                }
+            }, 1000);
+        }
+
+        function updateTurnDisplay() {
+            result.innerHTML = `Player ${currentPlayer}'s turn (Time left: 20 seconds)`;
+        }
+
+        function getEmptyRow(col) {
+            for (let row = ROWS - 1; row >= 0; row--) {
+                if (gameBoard[row][col] === 0) {
+                    return row;
+                }
+            }
+            return -1; // Column is full
+        }
+
+        function checkWin(row, col) {
+            return (
+                checkDirection(row, col, 0, 1) || // Horizontal
+                checkDirection(row, col, 1, 0) || // Vertical
+                checkDirection(row, col, 1, 1) || // Diagonal /
+                checkDirection(row, col, -1, 1)   // Diagonal \
+            );
+        }
+
+        function checkDirection(row, col, rowIncrement, colIncrement) {
+            const player = gameBoard[row][col];
+            let count = 1;
+
+            // Check in one direction
+            for (let i = 1; i < 4; i++) {
+                const newRow = row + i * rowIncrement;
+                const newCol = col + i * colIncrement;
+
+                if (newRow >= 0 && newRow < ROWS && newCol >= 0 && newCol < COLS && gameBoard[newRow][newCol] === player) {
+                    count++;
+                } else {
+                    break;
+                }
+            }
+
+            // Check in the opposite direction
+            for (let i = 1; i < 4; i++) {
+                const newRow = row - i * rowIncrement;
+                const newCol = col - i * colIncrement;
+
+                if (newRow >= 0 && newRow < ROWS && newCol >= 0 && newCol < COLS && gameBoard[newRow][newCol] === player) {
+                    count++;
+                } else {
+                    break;
+                }
+            }
+            return count >= 4;
+        }
+
+        function checkDraw() {
+            for (let col = 0; col < COLS; col++) {
+                if (gameBoard[0][col] === 0) {
+                    return false; // There is an empty cell, the game is not a draw
+                }
+            }
+            return true; // All cells are filled, the game is a draw
+        }
+
+        function resetGame() {
+            clearTimeout(timer);
+            gameBoard = [];
+            board.innerHTML = "";
+            createBoard();
+            currentPlayer = 1;
+            gameWon = false;
+            updateTurnDisplay();
+            startTimer();
+        }
+        function strtGme() {
+            strt.style.display = "none";
+            // document.getElementById("board").style.display = "grid"
+            document.getElementById("connect4").style.display = "block"
+            // document.getElementById("resetBtn").style.display = "grid"
+
+
+            createBoard();
+            startTimer();
+        }
+        // createBoard();
+        // startTimer();
+    </script>
+</body>
+
+</html>

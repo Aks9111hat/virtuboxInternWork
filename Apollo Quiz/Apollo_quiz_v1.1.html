@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0 user-scalable=no">
+    <title>Quiz</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        .ftsz {
+            font-size: calc(1em + 2vw) !important;
+            font-family: 'Times New Roman', Times, serif;
+        }
+
+        .ftsz2 {
+            font-size: calc(1em + 1vw) !important;
+            font-family: 'Times New Roman', Times, serif;
+        }
+
+        .question {
+            display: flex;
+            flex-direction: column;
+            align-items: normal;
+            justify-content: center;
+        }
+
+        #completion {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        html,
+        body {
+            height: 100%;
+            width: 100%;
+            padding: 0;
+            margin: 0;
+            background-image: url("https://static.virtubox.io/project/file/20240508-123658-a9ob-quiz-background-church.png");
+        }
+
+        .form-check input[type="radio"] {
+            display: none;
+        }
+
+        .form-check label {
+            display: inline-block;
+            background-color: #fff;
+            cursor: pointer;
+        }
+
+        .form-check input[type="radio"]:checked+label {
+            background-color: rgb(33, 155, 195) !important;
+        }
+
+        .form-check input[type="checkbox"] {
+            display: none;
+        }
+
+        .form-check input[type="checkbox"]:checked+label {
+            background-color: rgb(33, 155, 195) !important;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="h-100 w-100 d-flex flex-column justify-content-center align-items-center">
+        <div class="quiz h-auto w-auto d-flex flex-column justify-content-center align-items-center shadow-lg rounded p-3"
+            style="background: #ffffff4f">
+            <div id="startQuiz" class="d-flex flex-column justify-content-center">
+                <p class="text-white text-center ftsz">Click to start the quiz!</p>
+                <button type="button" class="btn btn-primary mt-3 ftsz2" onclick="startQuiz()">Start Quiz</button>
+            </div>
+            <div class="question d-none align-items-center" id="questionDiv">
+                <img src="" id="questionImg" class="w-25" alt="">
+                <h3 id="question" class="bg-white p-3 rounded text-center ftsz mt-3"></h3>
+                <div id="options" class="shadow-lg rounded p-3 ftsz2 w-100"></div>
+                <button id="nextBtn" class="btn btn-primary mt-3 ftsz2 d-flex" onclick="nextQuestion()"
+                    disabled>Next</button>
+                <button id="submitBtn" class="btn btn-success mt-3 ftsz2 d-none" onclick="submitQuiz()"
+                    disabled>Submit</button>
+            </div>
+            <div id="completion" class="d-none text-center">
+                <p id="score" class="h2 text-white ftsz"></p>
+                <button id="retakeBtn" class="btn btn-primary ftsz2" onclick="retakeQuiz()">Retake Quiz</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"
+        integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"
+        integrity="sha384-9/reFTGAW83EW2RDu2S0VKaIzap3H66lZH81PoYlFhbGU+6BZp6G7niu735Sk7lN"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.3/dist/js/bootstrap.min.js"
+        integrity="sha384-w1Q4orYjBQndcko6MimVbzY0tgp4pWB4lZ7lr30WKz0vr/aWKhXdBNmNb5D92v7s"
+        crossorigin="anonymous"></script>
+    <script>
+        const imgQuestions = [
+            {
+                imageLink: "https://static.virtubox.io/project/file/20240229-093007-o8fq-alien.png",
+                imageQuestion: [
+                    {
+                        question: "Do you consider yourself spiritual?",
+                        options: ["Yes", "No", "Unsure"],
+                        answer: "Yes"
+                    },
+                    {
+                        question: "How do you view the concept of truth in relation to your beliefs?",
+                        options: ["Absolute", "Relative", "Subjective"],
+                        answer: "Absolute"
+                    },
+                    {
+                        question: "What role, if any, does community play in your belief system?",
+                        options: ["Integral part", "Supportive but not essential", "Not significant"],
+                        answer: "Integral part"
+                    },
+                    {
+                        question: "How do you approach ethical dilemmas in your life?",
+                        options: ["Based on religious teachings", "Based on personal conscience", "Based on societal norms", "Other"],
+                        answer: "Based on religious teachings"
+                    },
+                    {
+                        question: "How do you view the relationship between humanity and nature?",
+                        options: ["Harmony", "Dominion", "Indifference"],
+                        answer: "Harmony"
+                    },
+                    {
+                        question: "Do you believe in the existence of a higher power or deity?",
+                        options: ["Yes", "No", "Unsure"],
+                        answer: "Yes"
+                    },
+                ]
+            },
+            {
+                imageLink: "https://chat.google.com/u/0/api/get_attachment_url?url_type=FIFE_URL&content_type=image%2Fjpeg&attachment_token=AOo0EEWHdfd2si82U1Hki501MjpnIsJZncdE%2BPd53RC61SJe9g1AmQyeTLpzMlBIZciA1qDZtCsYbJtHB7Id0zfACVitzzxgT%2FH5u6y2ZtaoCbO8ayp59kAXFzYdKKU6am1oZVFxTgtaxRady7c6oKjmHBKWzhpkYZE3vbpP1VgKdWWKS8ikz2yNjopGt%2BqEfwwr9Dh7hh1KAWDbEObbIv%2BxbEQl4FqFrA4zGOUgRPgrVR6eW5a5%2FckOsnFzwLyN2ouq3MxItZfcYgHmnmlwu%2FK79xYGYq3RAx8pF%2FS2%2B1LuMGG2R1vrT4NYEc9X4O9IdLkCCXyrOD%2FSraLScZujvc28mesV7VJI1dXrj3Mn7TmyZu7LkYiUW%2FD7Z1P9C00i%2FKOcFzUupiE%2F%2B2%2FghJU%2BGJVKFAXYAU2U2U%2BeVgsdiDXbjakLLKHbMaQx7%2FwftNaq7oS%2F0xPdhhBl773aWWqsDB3HBouKe52G%2BYdTheKjcCtWZDIPb0NYRdTcgn1d4QK3I%2Bgs0C9hwZin63%2B9MsZWAR%2F8%2Bq1WN%2B04FjOwau16v804ZzL9IUk0Hm2Nh6Eom7XKaQkJ7Kev31bwpdtFxe15GA%3D%3D&sz=w512",
+                imageQuestion: [
+                    {
+                        question: "What is the eye color of the baby in the image?",
+                        options: ["Brown", "Green", "Blue", "Hazel"],
+                        answer: "Blue"
+                    },
+                    {
+                        question: "What color is the baby's dress?",
+                        options: ["Yellow", "Blue", "Pink", "White"],
+                        answer: "Pink"
+                    },
+                    {
+                        question: "What accessory is the baby wearing?",
+                        options: ["A hat", "A necklace", "A bracelet", "A bow"],
+                        answer: "A bow"
+                    },
+                    {
+                        question: "What is the baby sitting on?",
+                        options: ["A blue blanket", "A chair", "A green blanket", "A carpet"],
+                        answer: "A green blanket"
+                    },
+                    {
+                        question: "Which of the following items is next to the baby?",
+                        options: ["A toy car", "A teddy bear", "A doll", "A book"],
+                        answer: "A teddy bear"
+                    },
+                    {
+                        question: "What color is the ball in the background?",
+                        options: ["Red", "Blue", "Yellow", "Green"],
+                        answer: "Yellow"
+                    },
+                ]
+            },
+        ];
+        let currentQuestionIndex = 0;
+        let currentImageIndex = 0;
+        let score = 0;
+        let currentImageSet = [];
+        let shuffledQuestions = [];
+        let imageCount = imgQuestions.length;
+
+        function hideAndshow(A, B) {
+            A.classList.remove("d-flex");
+            A.classList.add("d-none");
+            B.classList.add("d-flex");
+            B.classList.remove("d-none");
+        }
+
+        function startQuiz() {
+            hideAndshow(document.getElementById('startQuiz'), document.getElementById('questionDiv'))
+            let imgQuestionsCopy = imgQuestions;
+            let randomImage = Math.floor(Math.random() * imageCount);
+            currentImageSet = imgQuestionsCopy[randomImage];
+            shuffledQuestions = currentImageSet.imageQuestion;
+            console.log(shuffledQuestions);
+            $("#questionImg").attr('src', currentImageSet.imageLink);
+            currentImageIndex = 0;
+            score = 0;
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            const optionsDiv = document.getElementById('options');
+            const nextBtn = document.getElementById('nextBtn');
+            const submitBtn = document.getElementById('submitBtn');
+
+            if (currentQuestionIndex < shuffledQuestions.length) {
+                console.log(currentQuestionIndex);
+                console.log(shuffledQuestions.length);
+                const questionSet = shuffledQuestions[currentQuestionIndex];
+                $("#question").text(questionSet.question);
+                console.log(questionSet.answer);
+
+                let optionsHtml = "";
+                questionSet.options.forEach(option => {
+                    optionsHtml += `
+                    <div class="form-check bg-primary mt-3 rounded">                        
+                            <input class="form-check-input" type="radio" name="option" id="${option}" value="${option}">                        
+                            <label class="form-check-label w-100 rounded p-2" for="${option}">${option}</label>                                           
+                    </div>`;
+                });
+                $("#options").html(optionsHtml);
+
+                if (currentQuestionIndex == shuffledQuestions.length - 1) {
+                    hideAndshow(nextBtn, submitBtn);
+                } else {
+                    hideAndshow(submitBtn, nextBtn);
+                }
+
+                // Disable the Next button initially
+                $("#nextBtn").prop("disabled", true);
+                $("#submitBtn").prop("disabled", true);
+
+                $('input[name="option"]').change(function () {
+                    $("#nextBtn").prop("disabled", false);
+                    $("#submitBtn").prop("disabled", false);
+                });
+            }
+        }
+
+
+        function nextQuestion() {
+            const selectedOption = document.querySelector('input[name="option"]:checked').value;
+            if (selectedOption === shuffledQuestions[currentQuestionIndex].answer) {
+                score++;
+            }
+            currentQuestionIndex++;
+            renderQuestion();
+        }
+
+        function endQuiz() {
+            hideAndshow(document.getElementById('questionDiv'), document.getElementById('completion'))
+            document.getElementById('score').textContent = `You scored ${score} out of ${shuffledQuestions.length}`;
+        }
+
+        function submitQuiz() {
+            const selectedOption = document.querySelector('input[name="option"]:checked').value;
+            if (selectedOption === shuffledQuestions[currentQuestionIndex].answer) {
+                score++;
+            }
+            endQuiz();
+        }
+
+        function retakeQuiz() {
+            hideAndshow(document.getElementById('completion'), document.getElementById('startQuiz'));
+            hideAndshow(submitBtn, nextBtn);
+            currentQuestionIndex = 0;
+            currentImageIndex = 0;
+            score = 0;
+            currentImageSet = [];
+            shuffledQuestions = [];
+            startQuiz()
+        }
+    </script>
+</body>
+
+</html>

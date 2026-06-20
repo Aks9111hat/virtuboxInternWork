@@ -1,0 +1,47 @@
+<!-- hashtag link: https://twitter.com/hashtag/VirtuBox?src=hashtag_click -->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Twitter Feed</title>
+    <!-- Include Twitter widgets.js asynchronously -->
+    <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+</head>
+
+<body>
+    <h1>Twitter Feed</h1>
+
+    <label for="hashtag">Enter a Hashtag:</label>
+    <input type="text" id="hashtag" placeholder="Enter a hashtag">
+    <button onclick="renderTimeline()">Render Feed</button>
+
+    <!-- Container to render the Twitter timeline -->
+    <div id="timeline"></div>
+
+    <script>
+        // Function to render Twitter timeline based on entered hashtag
+        function renderTimeline() {
+            var hashtag = document.getElementById('hashtag').value;
+            // Remove existing timeline if any
+            var timelineContainer = document.getElementById('timeline');
+            timelineContainer.innerHTML = '';
+
+            // Create a timeline widget
+            twttr.widgets.createTimeline(
+                {
+                    sourceType: 'widget',
+                    widgetId: 'YOUR_WIDGET_ID', // Replace with your widget ID
+                    widgetType: 'search',
+                    searchQuery: '#' + hashtag,
+                    lang: 'en' // Specify language if needed
+                },
+                timelineContainer
+            );
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Twitter Hashtag Search</title>
+</head>
+
+<body>
+    <h1>Twitter Hashtag Search</h1>
+
+    <label for="hashtag">Enter a Hashtag:</label>
+    <input type="text" id="hashtag" placeholder="Enter a hashtag">
+    <button onclick="searchTwitter()">Search</button>
+
+    <!-- Container for embedded Twitter search results -->
+    <div id="twitterSearchResults" style="height: 600px; overflow: auto;"></div>
+
+    <script>
+        function searchTwitter() {
+            var hashtag = document.getElementById('hashtag').value;
+            // Encode hashtag for URL
+            var encodedHashtag = encodeURIComponent(hashtag);
+            // Construct Twitter search URL
+            var twitterSearchUrl = "https://twitter.com/search?q=%23" + encodedHashtag;
+
+            // Create an iframe element
+            var iframe = document.createElement('iframe');
+            // Set attributes for the iframe
+            iframe.src = twitterSearchUrl;
+            iframe.width = "100%";
+            iframe.height = "100%";
+            iframe.frameBorder = "0"; // Remove border
+            iframe.scrolling = "auto"; // Allow scrolling
+
+            // Get the container element
+            var container = document.getElementById('twitterSearchResults');
+            // Clear any existing content
+            container.innerHTML = '';
+            // Append the iframe to the container
+            container.appendChild(iframe);
+        }
+    </script>
+</body>
+
+</html>

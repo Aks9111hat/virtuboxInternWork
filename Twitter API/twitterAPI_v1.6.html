@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Twitter Feed</title>
+</head>
+
+<body>
+    <div>
+        <input type="text" id="hashtag" placeholder="Enter hashtag">
+        <button onclick="fetchTwitterFeed()">Fetch Tweets</button>
+    </div>
+    <div id="twitter-feed"></div>
+
+    <script>
+        function fetchTwitterFeed() {
+            const hashtag = document.getElementById('hashtag').value.trim(); // Trim whitespace
+            if (!hashtag) {
+                alert('Please enter a hashtag.');
+                return;
+            }
+            const proxyUrl = 'http://localhost:3000/';
+            const apiUrl = `https://api.twitter.com/2/tweets/search/recent?query=%23${encodeURIComponent(hashtag)}&tweet.fields=text&max_results=10`;
+
+            console.log('Request URL:', proxyUrl + apiUrl);
+
+            fetch(proxyUrl + `?url=${encodeURIComponent(apiUrl)}`, {
+                headers: {
+                    'Authorization': 'Bearer AAAAAAAAAAAAAAAAAAAAAM8yswEAAAAAufzvwWW2GfItzR7wRwJjHi%2F486I%3DrrjOzIMSuJTCPIkFY3ZzRZuF3SNuJTQWy1SZdkeaNAB7WVMmQM'
+                }
+            })
+
+                .then(response => response.json())
+                .then(data => {
+                    console.log('Response:', data);
+                    const feedContainer = document.getElementById('twitter-feed');
+                    feedContainer.innerHTML = '';
+
+                    if (data && data.data) {
+                        data.data.forEach(tweet => {
+                            const tweetElement = document.createElement('div');
+                            tweetElement.innerHTML = `<p>${tweet.text}</p>`;
+                            feedContainer.appendChild(tweetElement);
+                        });
+                    } else {
+                        feedContainer.innerHTML = 'No tweets found.';
+                    }
+                })
+                .catch(error => console.error('Error fetching Twitter feed:', error));
+        }
+
+
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<style>
+    /* .winner-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.8);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 1000;
+    }
+
+    .winner-text {
+        color: white;
+        font-size: 2em;
+        text-align: center;
+        padding: 20px;
+        background: rgba(0, 0, 0, 0.5);
+        border-radius: 10px;
+        text-shadow: 0 0 10px rgba(255, 255, 255, 0.8),
+            0 0 20px rgba(255, 255, 255, 0.8),
+            0 0 30px rgba(255, 255, 255, 0.8);
+        animation: neonAnimation 1.5s ease-in-out infinite alternate;
+    }
+
+    @keyframes neonAnimation {
+        from {
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.8),
+                0 0 20px rgba(255, 255, 255, 0.8),
+                0 0 30px rgba(255, 255, 255, 0.8);
+        }
+
+        to {
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.8),
+                0 0 30px rgba(255, 255, 255, 0.8),
+                0 0 40px rgba(255, 255, 255, 0.8);
+        }
+    } */
+    #attendance {
+        position: absolute;
+        width: 40vw;
+        height: 27vh;
+        margin-left: 5vw;
+        margin-top: 15vh;
+
+    }
+</style>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>People Attendance</title>
+
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+
+</head>
+
+<body>
+    <!-- class="d-flex justify-content-center align-items-center" -->
+    <!-- class="bg-light p-3"  -->
+    <div
+        style="min-height: 100vh; background-image: url(https://static.virtubox.io/project/file/20240313-122605-yzj8-background-eema.png); background-size: cover;">
+
+        <div id="attendance" class="d-flex flex-column justify-content-center align-items-center"
+            style="background-image: url(https://static.virtubox.io/project/file/20240313-122613-anck-frame-5.png); background-size: cover; border-radius: 0.5vw;">
+            <h2 class="text-center">Attendance of individuals</h2>
+
+            <div class="form-group">
+                <input type="text" class="form-control text-center" style="width: 25vw;" id="nameInput"
+                    placeholder="Enter your name" value="" autocomplete="off">
+            </div>
+
+            <div class="form-group text-center">
+                <div class="btn-group" role="group" aria-label="Mark Attendance">
+                    <button type="button" class="btn btn-primary" style="width: 10vw;" onclick="attended()">Yes</button>
+                    <!-- <button type="button" class="btn btn-danger">No</button> -->
+                </div>
+            </div>
+            <div class="message1 text-center" id="message1"></div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <script
+        src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-3-typeahead/4.0.2/bootstrap3-typeahead.min.js"></script>
+    <script>
+        const names = [
+            "Liam Smith",
+            "Olivia Johnson",
+            "Noah Davis",
+            "Emma Brown",
+            "Sophia Garcia",
+            "Jackson Martinez",
+            "Ava Miller",
+            "Lucas Anderson",
+            "Isabella Taylor",
+            "Oliver Wilson",
+            "Liam Turner",
+            "Olivia Foster",
+            "Noah Hayes",
+            "Emma Murphy",
+            "Sophia Scott",
+            "Jackson Nelson",
+            "Ava Wright",
+            "Lucas Butler",
+            "Isabella Parker",
+            "Oliver Hayes",
+            "Aria Nelson",
+            "Ethan Hayes",
+            "Zoe Foster",
+            "Logan Turner",
+            "Emma Murphy",
+            "Isaac Scott",
+            "Chloe Baker",
+            "Daniel Turner",
+            "Lily Foster",
+            "Caleb Hayes",
+            "Grace Murphy",
+            "Hudson Scott",
+            "Sophie Nelson",
+            "Mason Turner",
+            "Layla Hayes",
+            "Owen Foster",
+            "Zara Scott",
+            "Elijah Nelson",
+            "Ava Hayes",
+            "Zoe Foster",
+            "Nolan Turner",
+            "Charlotte Murphy",
+            "Carter Scott",
+            "Audrey Hayes",
+            "Liam Nelson",
+            "Emma Foster",
+            "Logan Hayes",
+            "Sofia Scott",
+            "Aiden Turner",
+            "Olivia Murphy",
+            "Noah Foster",
+            "Ava Hayes",
+            "Lucy Scott",
+            "Jackson Nelson",
+            "Mia Turner",
+            "Ethan Foster",
+            "Sophie Hayes",
+            "Liam Scott",
+            "Zoe Turner",
+            "Oliver Hayes",
+            "Chloe Foster",
+            "Caleb Scott",
+            "Emma Turner",
+            "Ava Hayes",
+            "Logan Scott",
+            "Isabella Turner",
+            "Henry Hayes",
+            "Sophia Scott",
+            "Olivia Foster",
+            "Ethan Turner",
+            "Chloe Hayes",
+            "Jackson Scott",
+            "Amelia Turner",
+            "Liam Hayes",
+            "Ava Foster",
+            "Noah Scott",
+            "Sophia Hayes",
+            "Mason Turner",
+            "Emma Foster",
+            "Olivia Scott",
+            "Logan Hayes",
+            "Charlotte Turner",
+            "Aiden Hayes",
+            "Sophie Foster",
+            "Lucas Scott",
+            "Zoe Hayes",
+            "Carter Turner",
+            "Oliver Foster",
+            "Emma Hayes",
+            "Lily Scott",
+            "Ava Turner",
+            "Liam Hayes",
+            "Isabella Foster",
+            "Noah Scott",
+            "Sophia Hayes",
+            "Jackson Turner",
+            "Aria Foster",
+            "Caleb Scott",
+            "Chloe Hayes",
+            "Mason Turner",
+            "Layla Foster",
+            "Olivia Scott",
+            "Ethan Hayes",
+            "Zoe Turner",
+            "Lucas Foster",
+            "Sophie Scott",
+            "Logan Hayes",
+            "Ava Turner",
+            "Liam Foster",
+            "Emma Scott",
+            "Isabella Hayes",
+            "Noah Turner",
+            "Carter Foster",
+            "Aria Scott",
+            "Oliver Hayes",
+            "Sophia Turner",
+            "Zoe Foster",
+            "Mason Hayes",
+            "Lily Scott",
+            "Jackson Turner",
+            "Ava Foster",
+            "Ethan Hayes",
+            "Olivia Scott",
+            "Noah Turner",
+            "Emma Hayes",
+            "Chloe Foster",
+            "Logan Scott",
+            "Sophie Turner",
+            "Caleb Hayes",
+            "Isabella Scott",
+            "Lucas Turner",
+            "Aria Foster",
+            "Liam Hayes",
+            "Zoe Scott",
+            "Charlotte Turner",
+            "Oliver Foster",
+            "Mia Hayes",
+            "Ethan Scott",
+            "Sophia Turner",
+            "Ava Hayes",
+            "Jackson Foster",
+            "Lily Hayes",
+            "Noah Scott",
+            "Carter Turner",
+            "Emma Foster",
+            "Logan Hayes",
+            "Olivia Scott",
+            "Sophie Turner",
+            "Caleb Hayes",
+            "Aria Foster",
+            "Liam Scott",
+            "Zoe Turner",
+            "Oliver Hayes",
+            "Chloe Foster",
+            "Isabella Scott",
+            "Mason Turner",
+            "Sophia Hayes",
+            "Ethan Foster",
+            "Emma Turner",
+            "Ava Hayes",
+            "Noah Scott",
+            "Logan Turner",
+            "Lily Foster",
+            "Carter Hayes",
+            "Olivia Scott",
+            "Jackson Foster",
+            "Chloe Turner",
+            "Aria Hayes",
+            "Liam Scott",
+            "Sophie Foster",
+            "Lucas Turner",
+            "Zoe Hayes",
+            "Oliver Foster",
+            "Ethan Scott",
+            "Mia Turner",
+            "Emma Hayes",
+            "Jackson Foster",
+            "Sophia Scott",
+            "Ava Turner",
+            "Noah Hayes",
+            "Lily Turner",
+            "Carter Foster",
+            "Isabella Scott",
+            "Olivia Hayes",
+            "Logan Turner",
+            "Sophie Foster",
+            "Zoe Hayes",
+            "Ethan Hayes",
+            "Aria Turner",
+            "Liam Foster",
+            "Chloe Scott",
+            "Oliver Hayes",
+            "Mason Turner",
+            "Sophia Hayes",
+            "Emma Foster",
+            "Noah Hayes",
+            "Ava Turner",
+            "Lily Scott",
+            "Logan Foster",
+            "Carter Hayes",
+            "Sophie Scott",
+            "Ethan Turner",
+            "Isabella Foster",
+            "Olivia Hayes",
+            "Jackson Turner",
+            "Zoe Foster",
+            "Liam Hayes",
+            "Chloe Scott",
+            "Aria Turner",
+            "Mason Hayes",
+            "Sophia Foster",
+            "Oliver Turner",
+            "Emma Hayes",
+            "Noah Foster",
+            "Logan Turner",
+            "Ava Hayes",
+            "Olivia Foster",
+            "Carter Turner",
+            "Sophie Turner",
+            "Ethan Hayes",
+            "Zoe Foster",
+            "Lily Turner",
+            "Jackson Hayes",
+            "Isabella Foster",
+            "Chloe Turner",
+            "Oliver Turner",
+            "Mia Hayes",
+            "Sophia Turner",
+            "Aria Foster",
+            "Logan Hayes",
+            "Liam Turner",
+            "Carter Foster",
+            "Olivia Turner",
+            "Ethan Hayes",
+            "Emma Foster",
+            "Noah Turner",
+            "Sophie Hayes",
+            "Ava Turner",
+            "Mason Foster",
+            "Chloe Hayes",
+            "Zoe Turner",
+            "Jackson Turner",
+            "Lily Foster",
+            "Oliver Hayes",
+            "Caleb Hayes",
+            "Sophia Foster",
+            "Logan Hayes",
+            "Aria Hayes",
+            "Emma Turner",
+            "Liam Hayes",
+            "Isabella Turner",
+            "Sophie Hayes",
+            "Noah Foster",
+            "Olivia Hayes",
+            "Zoe Turner",
+            "Carter Hayes",
+            "Ethan Foster",
+            "Mia Turner",
+            "Jackson Hayes",
+            "Chloe Turner",
+            "Ava Hayes",
+            "Lily Foster",
+            "Logan Hayes",
+            "Sophia Foster",
+            "Oliver Hayes",
+            "Caleb Turner",
+            "Isabella Hayes",
+            "Emma Turner",
+            "Sophie Turner",
+            "Liam Foster",
+            "Noah Turner",
+            "Aria Hayes",
+            "Ethan Hayes",
+            "Olivia Turner",
+            "Mason Foster",
+            "Chloe Hayes",
+            "Zoe Turner",
+            "Jackson Hayes",
+            "Lily Foster",
+            "Carter Turner",
+            "Sophia Hayes",
+            "Logan Hayes",
+            "Ava Turner",
+            "Isabella Foster",
+            "Oliver Hayes",
+            "Mia Turner",
+            "Ethan Turner",
+            "Sophie Foster",
+            "Emma Hayes",
+            "Liam Hayes",
+            "Noah Turner",
+            "Zoe Turner",
+            "Olivia Foster",
+            "Jackson Hayes",
+            "Caleb Hayes",
+            "Aria Turner",
+            "Chloe Hayes",
+            "Mason Foster",
+            "Sophia Turner",
+            "Lily Turner",
+            "Logan Hayes",
+            "Carter Foster",
+            "Oliver Hayes",
+            "Ava Hayes",
+            "Isabella Foster",
+            "Ethan Turner",
+            "Noah Hayes",
+            "Sophie Foster",
+            "Emma Turner",
+            "Zoe Hayes",
+            "Olivia Hayes",
+            "Liam Turner",
+            "Mia Turner",
+            "Chloe Turner",
+            "Jackson Hayes",
+            "Sophia Turner",
+            "Logan Foster",
+            "Aria Foster",
+            "Carter Hayes",
+            "Oliver Turner",
+            "Isabella Hayes",
+            "Olivia Turner",
+            "Ethan Turner",
+            "Lily Turner",
+            "Ava Turner",
+            "Noah Turner",
+            "Sophie Turner",
+            "Emma Turner",
+            "Jackson Hayes",
+            "Mason Turner",
+            "Chloe Turner",
+            "Caleb Turner",
+            "Oliver Turner",
+            "Liam Turner",
+            "Aria Turner",
+            "Sophia Turner",
+            "Zoe Turner",
+            "Olivia Turner",
+            "Ethan Turner",
+            "Carter Turner",
+            "Mia Turner",
+            "Jackson Turner",
+            "Isabella Turner",
+            "Logan Turner",
+            "Ava Turner",
+            "Lily Turner",
+            "Noah Turner",
+            "Sophie Turner",
+            "Emma Turner",
+            "Chloe Turner",
+            "Mason Turner",
+            "Caleb Turner",
+            "Olivia",
+
+        ];
+
+        $(document).ready(function () {
+            $('#nameInput').typeahead({
+                source: names,
+                minLength: 1
+            });
+        });
+
+        function attended() {
+            const Name = document.getElementById("nameInput").value;
+            document.getElementById("message1").innerHTML = `${Name} your attandance is marked`;
+            VirtuBoxScriptResponse({ "name": Name });
+            setTimeout(() => {
+                document.getElementById("nameInput").value = "";
+                document.getElementById("message1").innerHTML = "";
+
+            }, 3000)
+        }
+
+        function VirtuBoxScriptResponse(data) {
+            try {
+                VirtuBox.execute("script-response", JSON.stringify(data));
+            } catch (err) { }
+        }
+    </script>
+
+</body>
+
+</html>

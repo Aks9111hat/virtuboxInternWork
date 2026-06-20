@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comparison testing</title>
+</head>
+
+<style>
+    * {
+        margin: 0;
+        box-sizing: border-box;
+    }
+
+    .body1_2 {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .display1_2 {
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        position: fixed;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        background-color: #fff;
+        padding: 20px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+        z-index: 1000;
+    }
+
+    .display1_2 img {
+        max-width: 100%;
+        max-height: 100%;
+    }
+
+    .pinned {
+        /* background: transparent; */
+        background-color: brown;
+        left: 5%;
+    }
+</style>
+
+<body>
+    <div class="pinned" style="display: none;"></div>
+    <div class="body1_2">
+        <img src="Assets/2bhk.jpeg" alt="2BHK" class="compare-image" data-id="2bhk">
+        <img src="Assets/3bhk.jpeg" alt="3BHK" class="compare-image" data-id="3bhk">
+        <img src="Assets/2bhk1.jpeg" alt="2BHK" class="compare-image" data-id="2bhk1">
+        <img src="Assets/3bhk1.jpeg" alt="3BHK" class="compare-image" data-id="3bhk1">
+    </div>
+    <div class="display1_2" style="display: none;"></div>
+
+    <script>
+        const compareContainer = document.querySelector(".display1_2");
+        const pinnedImageContainer = document.querySelector(".pinned");
+
+        let pinnedImage = null;
+        const compareImages = [];
+
+        document.querySelectorAll(".compare-image").forEach(image => {
+            image.addEventListener("click", () => handleImageClick(image));
+        });
+
+        function handleImageClick(clickedImage) {
+            if (!pinnedImage) {
+                pinnedImage = clickedImage.cloneNode(true);
+                pinnedImageContainer.appendChild(pinnedImage);
+                pinnedImage.style.
+                compareImages.push(pinnedImage);
+            }
+            //  else {
+            //     // pinnedImage.parentNode.removeChild(pinnedImage);
+            //     // pinnedImage = clickedImage.cloneNode(true);
+            //     // pinnedImageContainer.appendChild(pinnedImage);
+
+            // }
+
+            // const clonedImage = clickedImage.cloneNode(true);
+            // compareImages.push(clonedImage);
+            // compareContainer.innerHTML = "";
+            // compareImages.forEach(image => compareContainer.appendChild(image));
+            // compareContainer.style.display = "flex";
+        }
+    </script>
+</body>
+
+</html>

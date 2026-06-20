@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Twitter Hashtag Timeline Widget</title>
+</head>
+
+<body>
+    <h1>Twitter Hashtag Timeline Widget</h1>
+
+    <!-- Container for the timeline widget -->
+    <div class="twitter-timeline" id="timelineWidgetContainer"></div>
+    <!-- Include Twitter Widgets JavaScript -->
+    <script async src="https://platform.twitter.com/widgets.js"></script>
+    <script>
+        // Check if Twitter Widgets JavaScript is loaded
+        setTimeout(() => {
+            if (typeof twttr !== 'undefined') {
+                // Function to create and customize the timeline widget
+                console.log(twttr)
+                function createHashtagTimelineWidget() {
+                    // Specify timeline widget options
+                    var timelineWidgetOptions = {
+                        sourceType: 'list',
+                        ownerScreenName: 'twitter',
+                        slug: 'official-twitter-accts', // Specify the hashtag to search for
+                        lang: 'en', // Language of the widget
+                        width: '400', // Width of the widget
+                        height: '600', // Height of the widget
+                        theme: 'light', // Theme of the widget (light or dark)
+                        border_color: '#ffffff', // Border color of the widget
+                        link_color: '#1DA1F2', // Link color of the widget
+                        showReplies: true,
+                    };
+                    // console.log(timelineWidgetOptions);
+                    console.log(twttr.widgets)
+
+                    // Create the timeline widget
+                    twttr.widgets.createTimeline(
+                        timelineWidgetOptions,
+                        document.getElementById('timelineWidgetContainer')
+                    ).then((el) => {
+                        console.log(el);
+                        console.log("Timeline widget created.");
+                    }).catch(function (err) {
+                        console.error("Error creating timeline widget:", err);
+                    });
+                }
+
+                // Call the function to create the timeline widget
+                createHashtagTimelineWidget();
+            } else {
+                console.error("Twitter Widgets JavaScript not loaded.");
+            }
+        }, 2000)
+        /* if (typeof twttr !== 'undefined') {
+             // Function to create and customize the timeline widget
+             function createHashtagTimelineWidget() {
+                 // Specify timeline widget options
+                 var timelineWidgetOptions = {
+                     sourceType: 'search', // Set the data source type to search
+                     searchTerm: '#travel', // Specify the hashtag to search for
+                     lang: 'en', // Language of the widget
+                     width: '400', // Width of the widget
+                     height: '600', // Height of the widget
+                     theme: 'light', // Theme of the widget (light or dark)
+                     border_color: '#ffffff', // Border color of the widget
+                     link_color: '#1DA1F2' // Link color of the widget
+                 };
+ 
+                 // Create the timeline widget
+                 twttr.widgets.createTimeline(
+                     timelineWidgetOptions,
+                     document.getElementById('timelineWidgetContainer')
+                 ).then(function (el) {
+                     console.log("Timeline widget created.");
+                 });
+             }
+ 
+             // Call the function to create the timeline widget
+             createHashtagTimelineWidget();
+         } else {
+             console.error("Twitter Widgets JavaScript not loaded.");
+         }*/
+    </script>
+</body>
+
+</html>

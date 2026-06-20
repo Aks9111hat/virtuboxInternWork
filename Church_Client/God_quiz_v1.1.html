@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        /* .question {
+            display: none;
+        } */
+        .question {
+            display: flex;
+            flex-direction: column;
+            /* Ensures child elements stack vertically */
+            align-items: normal;
+            /* Centers child elements horizontally */
+            justify-content: center;
+            /* Centers child elements vertically */
+        }
+
+        #completion {
+            display: flex;
+            flex-direction: column;
+            /* Ensures child elements stack vertically */
+            align-items: center;
+            /* Centers child elements horizontally */
+            justify-content: center;
+            /* Centers child elements vertically */
+        }
+
+
+        html,
+        body {
+            height: 100%;
+            width: 100%;
+            padding: 0;
+            margin: 0;
+            background-image: url("https://static.virtubox.io/project/file/20240501-122437-qxtn-bg-56.png");
+        }
+    </style>
+</head>
+
+<body>
+    <div class="h-100 w-100 d-flex flex-column justify-content-center align-items-center">
+        <div
+            class="quiz h-50 w-50 d-flex flex-column justify-content-center align-items-center shadow-lg bg-white rounded p-5">
+            <div class="question">
+                <h3 id="question"></h3>
+                <div id="options"></div>
+                <button id="nextBtn" class="btn btn-primary mt-3">Next</button>
+                <button id="submitBtn" class="btn btn-success mt-3" style="display: none;">Submit</button>
+            </div>
+            <div id="completion" style="display: none;">
+                <p class="h1">Quiz completed successfully!</p>
+                <button id="retakeBtn" class="btn btn-primary">Retake Quiz</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script>
+        const allQuestions = [
+            {
+                question: "What is your religious affiliation, if any?",
+                options: [
+                    "Christianity",
+                    "Islam",
+                    "Judaism",
+                    "Hinduism",
+                    "Buddhism",
+                    "Sikhism",
+                    "Other"
+                ],
+                multiple: false,
+                important: false
+            },
+            {
+                question:
+                    "What role do spiritual or philosophical beliefs play in your life?",
+                options: ["Central to my identity", "Important but not central", "Not very important"],
+                multiple: false,
+                important: false
+            },
+            {
+                question: "How do you define your beliefs?",
+                options: ["Religious", "Spiritual", "Philosophical", "Atheist/Agnostic"],
+                multiple: false,
+                important: false
+            },
+            {
+                question: "Do you participate in organized religious or spiritual activities?",
+                options: ["Regularly", "Occasionally", "Rarely", "Never"],
+                multiple: false,
+                important: false
+            },
+            {
+                question: "How open are you to learning about different beliefs?",
+                options: ["Very open", "Somewhat open", "Not very open", "Not open at all"],
+                multiple: false,
+                important: false
+            },
+            {
+                question: "Do you believe in an afterlife or reincarnation?",
+                options: ["Yes", "No", "Unsure"],
+                multiple: false,
+                important: false
+            },
+            {
+                question:
+                    "What values do you prioritize in your belief system? (Select all that apply)",
+                options: ["Compassion", "Justice", "Love",
+                    "Forgiveness0",
+                    "Humility",
+                ],
+                multiple: true,
+                important: false
+            },
+            {
+                question:
+                    "How do you seek meaning and purpose in life?",
+                options: ["Through religious/spiritual practices", "Through personal relationships", "Through career and achievements", "Other"],
+                multiple: false,
+                important: false
+            },
+            {
+                question:
+                    "Do you engage in meditation, prayer, or similar practices?",
+                options: [
+                    "Yes, regularly",
+                    "Yes, occasionally",
+                    "No, never",
+                ],
+                multiple: false,
+                important: false
+            },
+            {
+                question: "Do you believe in the existence of a higher power or deity?",
+                options: ["Yes", "No", "Unsure"],
+                multiple: false,
+                important: false
+            },
+            {
+                question:
+                    "How do you reconcile science and your beliefs?",
+                options: [
+                    "They are compatible",
+                    "They are separate realms",
+                    "They conflict with each other",
+                ],
+                multiple: false,
+                important: false
+            },
+            {
+                question: "Do you believe in the concept of karma or cosmic justice?",
+                options: ["Yes", "No", "Unsure"],
+                multiple: false,
+                important: false
+            },
+            {
+                question: "How do you view the importance of rituals in your belief system?",
+                options: [
+                    "Very important",
+                    "Somewhat important",
+                    "Not important",
+                ],
+                multiple: false,
+                important: false
+            },
+            {
+                question: "What do you think happens to a person's consciousness after death?",
+                options: ["Reincarnation",
+                    "Heaven / Hell",
+                    "Dissipation of consciousness",
+                    "Other",],
+                multiple: false,
+                important: false
+            },
+            {
+                question:
+                    "How do you view the relationship between humanity and nature?",
+                options: [
+                    "Harmony",
+                    "Dominion",
+                    "Indifference",
+                ],
+                multiple: false,
+                important: false
+            },
+            {
+                question:
+                    "Do you believe in the existence of miracles or supernatural phenomena?",
+                options: ["Yes", "No", "Unsure"],
+                multiple: false,
+                important: false
+            },
+            {
+                question:
+                    "How do you approach ethical dilemmas in your life?",
+                options: ["Based on religious teachings",
+                    "Based on personal conscience",
+                    "Based on societal norms",
+                    "Other"],
+                multiple: false,
+                important: false
+            },
+            {
+                question: "What role, if any, does community play in your belief system?",
+                options: [
+                    "Integral part",
+                    "Supportive but not essential",
+                    "Not significant"
+                ],
+                multiple: false,
+                important: false
+            },
+            {
+                question: "How do you view the concept of truth in relation to your beliefs?",
+                options: [
+                    "Absolute",
+                    "Relative",
+                    "Subjective"
+                ],
+                multiple: false,
+                important: false
+            },
+            {
+                question: "Do you consider yourself spiritual?",
+                options: ["Yes", "No", "Unsure"],
+                multiple: false,
+                important: true
+            },
+        ];
+
+        let currentQuestionIndex = 0;
+        let selectedOptions = [];
+        let shuffledQuestions = [];
+
+        $(document).ready(function () {
+            $("#retakeBtn").click(function () {
+                shuffleQuestions();
+                currentQuestionIndex = 0;
+                selectedOptions = [];
+                loadQuestion();
+                $("#completion").hide();
+            });
+
+            shuffleQuestions();
+            loadQuestion();
+
+            $("#nextBtn").click(function () {
+                saveResponse();
+                currentQuestionIndex++;
+                loadQuestion();
+            });
+
+            $("#submitBtn").click(function () {
+                saveResponse();
+                showCompletion();
+            });
+        });
+
+        function shuffleQuestions() {
+            const importantQuestions = allQuestions.filter(question => question.important);
+            const otherQuestions = allQuestions.filter(question => !question.important);
+
+            // Shuffle important questions
+            const shuffledImportantQuestions = importantQuestions.sort(() => Math.random() - 0.5);
+
+            // Shuffle other questions
+            const shuffledOtherQuestions = otherQuestions.sort(() => Math.random() - 0.5);
+
+            // Concatenate shuffled important questions with other questions
+            shuffledQuestions = shuffledImportantQuestions.concat(shuffledOtherQuestions);
+        }
+
+        function loadQuestion() {
+            if (currentQuestionIndex < shuffledQuestions.length && currentQuestionIndex < 5) {
+                const question = shuffledQuestions[currentQuestionIndex];
+                $("#question").text(question.question);
+
+                let optionsHtml = "";
+                question.options.forEach(option => {
+                    optionsHtml += `<div class="form-check">
+                            <input class="form-check-input" type="${question.multiple ? 'checkbox' : 'radio'}" name="option" id="${option}" value="${option}">
+                            <label class="form-check-label" for="${option}">${option}</label>
+                          </div>`;
+                });
+
+                $("#options").html(optionsHtml);
+                $(".question").show();
+                if (currentQuestionIndex == 4) {
+                    $("#nextBtn").hide();
+                    $("#submitBtn").show();
+                } else {
+                    $("#nextBtn").show();
+                    $("#submitBtn").hide();
+                }
+            } else {
+                showCompletion();
+            }
+        }
+
+        function saveResponse() {
+            let selected = [];
+            $('input[name="option"]:checked').each(function () {
+                selected.push($(this).val());
+            });
+            selectedOptions[currentQuestionIndex] = selected.length > 0 ? selected : null;
+        }
+
+
+        function showCompletion() {
+            // const spiritualQuestionIndex = allQuestions.findIndex(question => question.important);
+            const spiritualResponse = selectedOptions[0];
+            if (spiritualResponse && spiritualResponse.includes('Yes')) {
+                $("#completion p").text("You will achieve salvation!");
+            } else {
+                $("#completion p").text("You will not achieve salvation!");
+            }
+
+            $("#completion").show();
+            $(".question").hide();
+        }
+
+
+    </script>
+</body>
+
+</html>

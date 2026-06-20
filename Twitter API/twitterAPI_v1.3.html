@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Twitter Hashtag Tweets</title>
+</head>
+
+<body>
+    <label for="hashtagInput">Enter Hashtag:</label>
+    <input type="text" id="hashtagInput">
+    <button onclick="getHashtagTweets()">Get Hashtag Tweets</button>
+    <div id="tweets-container"></div>
+    <script>
+        function getHashtagTweets() {
+            const hashtagInput = document.getElementById('hashtagInput');
+            const hashtag = encodeURIComponent(hashtagInput.value);
+
+            const requestOptions = {
+                method: 'GET',
+                headers: {
+                    'Authorization': 'Bearer AAAAAAAAAAAAAAAAAAAAAM8yswEAAAAAufzvwWW2GfItzR7wRwJjHi%2F486I%3DrrjOzIMSuJTCPIkFY3ZzRZuF3SNuJTQWy1SZdkeaNAB7WVMmQM' // Replace with your Twitter API bearer token
+                }
+            };
+
+            fetch(`https://api.twitter.com/2/tweets/search/recent?query=%23${hashtag}`, requestOptions)
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Failed to fetch tweets');
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    displayHashtagTweets(data);
+                })
+                .catch(error => {
+                    console.error('Error fetching Twitter hashtag tweets:', error);
+                    document.getElementById('tweets-container').innerHTML = '<p>Error fetching tweets. Please try again later.</p>';
+                });
+        }
+
+        function displayHashtagTweets(data) {
+            const tweetsContainer = document.getElementById('tweets-container');
+            tweetsContainer.innerHTML = ''; // Clear previous content
+
+            if (data.errors) {
+                tweetsContainer.innerHTML = `<p>Error: ${data.errors[0].detail}</p>`;
+            } else {
+                if (data.data && data.data.length > 0) {
+                    data.data.forEach(tweet => {
+                        const tweetElement = document.createElement('div');
+                        tweetElement.innerHTML = `
+              <p><strong>Username:</strong> ${tweet.author_id}</p>
+              <p><strong>Timestamp:</strong> ${tweet.created_at}</p>
+              <p>${tweet.text}</p>
+            `;
+                        tweetsContainer.appendChild(tweetElement);
+                    });
+                } else {
+                    tweetsContainer.innerHTML = '<p>No tweets found for the specified hashtag.</p>';
+                }
+            }
+        }
+    </script>
+</body>
+
+</html>

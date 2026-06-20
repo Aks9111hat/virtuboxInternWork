@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0 user-scalable=no">
+    <title>Quiz</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        .ftsz {
+            font-size: calc(1em + 2vw) !important;
+            font-family: 'Times New Roman', Times, serif;
+        }
+
+        .ftsz2 {
+            font-size: calc(1em + 1vw) !important;
+            font-family: 'Times New Roman', Times, serif;
+        }
+
+        .question {
+            display: flex;
+            flex-direction: column;
+            align-items: normal;
+            justify-content: center;
+        }
+
+        #completion {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+
+        html,
+        body {
+            height: 100%;
+            width: 100%;
+            padding: 0;
+            margin: 0;
+            background-image: url("https://static.virtubox.io/project/file/20240508-123658-a9ob-quiz-background-church.png");
+        }
+
+        .form-check input[type="radio"] {
+            display: none;
+        }
+
+        .form-check label {
+            display: inline-block;
+            background-color: #fff;
+            cursor: pointer;
+        }
+
+        .form-check input[type="radio"]:checked+label {
+            background-color: rgb(33, 155, 195) !important;
+        }
+
+        .form-check input[type="checkbox"] {
+            display: none;
+        }
+
+        .form-check input[type="checkbox"]:checked+label {
+            background-color: rgb(33, 155, 195) !important;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="h-100 w-100 d-flex flex-column justify-content-center align-items-center">
+        <div class="quiz h-auto w-auto d-flex flex-column justify-content-center align-items-center shadow-lg rounded p-3"
+            style="background: #ffffff4f">
+            <div id="startQuiz" class="d-flex flex-column justify-content-center">
+                <p class="text-white text-center ftsz">Click to start the quiz!</p>
+                <button type="button" class="btn btn-primary mt-3 ftsz2" onclick="startQuiz()">Start Quiz</button>
+            </div>
+            <div class="question align-items-center" style="display: none;">
+                <img src="" id="questionImg" class="mb-3"
+                    style="width: calc(8em + 2vw) !important;height:calc(8em + 2vw) !important ;" alt="">
+                <h3 id="question" class="bg-white p-3 rounded text-center ftsz"></h3>
+                <div id="options" class="d-flex flex-wrap shadow-lg rounded p-3 ftsz2 w-100"></div>
+                <button id="nextBtn" class="btn btn-primary mt-3 ftsz2" disabled>Next</button>
+                <button id="submitBtn" class="btn btn-success mt-3 ftsz2" style="display: none;"
+                    disabled>Submit</button>
+
+            </div>
+            <div id="completion" class="text-center" style="display: none;">
+                <p class="h2 text-white ftsz">Quiz completed successfully!</p>
+                <p class="h4 text-white ftsz">Your score: <span id="score"></span></p>
+                <button id="retakeBtn" class="btn btn-primary ftsz2">Retake Quiz</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script>
+        const allQuestions = [
+            {
+                "imageURL": "https://static.virtubox.io/project/file/20240613-065843-xxpo-images-30.jpeg",
+                "question": "What is the name of this famous landmark?",
+                "options": ["Eiffel Tower", "Statue of Liberty", "Taj Mahal", "Sydney Opera House"],
+                "answer": "Eiffel Tower"
+            },
+            {
+                "imageURL": "https://static.virtubox.io/project/file/20240613-065843-slzj-statue_of_liberty_7.jpg",
+                "question": "Which monument is shown in this image?",
+                "options": ["Eiffel Tower", "Statue of Liberty", "Taj Mahal", "Sydney Opera House"],
+                "answer": "Statue of Liberty"
+            },
+            {
+                "imageURL": "https://static.virtubox.io/project/file/20240613-065842-w6is-download-58.jpeg",
+                "question": "Identify this architectural wonder.",
+                "options": ["Eiffel Tower", "Statue of Liberty", "Taj Mahal", "Sydney Opera House"],
+                "answer": "Taj Mahal"
+            },
+            {
+                "imageURL": "https://static.virtubox.io/project/file/20240613-065841-9uzm-download-59.jpeg",
+                "question": "Which iconic building is shown in this image?",
+                "options": ["Eiffel Tower", "Statue of Liberty", "Taj Mahal", "Sydney Opera House"],
+                "answer": "Sydney Opera House"
+            },
+            {
+                "imageURL": "https://static.virtubox.io/project/file/20240613-065841-zesm-download-60.jpeg",
+                "question": "What natural wonder is shown in this image?",
+                "options": ["Grand Canyon", "Victoria Falls", "Great Barrier Reef", "Niagara Falls"],
+                "answer": "Grand Canyon"
+            },
+            {
+                "imageURL": "https://static.virtubox.io/project/file/20240613-065841-ybof-download-61.jpeg",
+                "question": "What is the name of this famous bridge?",
+                "options": ["Golden Gate Bridge", "Brooklyn Bridge", "Tower Bridge", "Sydney Harbour Bridge"],
+                "answer": "Golden Gate Bridge"
+            },
+            {
+                "imageURL": "https://static.virtubox.io/project/file/20240613-065840-zdlf-download-62.jpeg",
+                "question": "Which mountain is shown in this image?",
+                "options": ["Mount Everest", "Mount Kilimanjaro", "Mount Fuji", "Mount McKinley"],
+                "answer": "Mount Everest"
+            },
+            {
+                "imageURL": "https://static.virtubox.io/project/file/20240613-065840-zrdx-download-63.jpeg",
+                "question": "What is the name of this famous waterfall?",
+                "options": ["Niagara Falls", "Victoria Falls", "Iguazu Falls", "Angel Falls"],
+                "answer": "Niagara Falls"
+            },
+            {
+                "imageURL": "https://static.virtubox.io/project/file/20240613-065840-unii-download-64.jpeg",
+                "question": "Identify this ancient structure.",
+                "options": ["Great Wall of China", "Machu Picchu", "Petra", "Colosseum"],
+                "answer": "Great Wall of China"
+            },
+            {
+                "imageURL": "https://static.virtubox.io/project/file/20240613-065839-2uqe-download-65.jpeg",
+                "question": "Which ancient city is shown in this image?",
+                "options": ["Machu Picchu", "Great Wall of China", "Petra", "Colosseum"],
+                "answer": "Machu Picchu"
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let selectedOptions = [];
+        let shuffledQuestions = [];
+        let score = 0; // Add a score variable
+        let questionLimit = 5;
+
+        $(document).ready(function () {
+            $("#retakeBtn").click(function () {
+                shuffleQuestions();
+                currentQuestionIndex = 0;
+                selectedOptions = [];
+                score = 0; // Reset score
+                loadQuestion();
+                $("#completion").hide();
+            });
+
+            $("#nextBtn").click(function () {
+                saveResponse();
+                currentQuestionIndex++;
+                loadQuestion();
+            });
+
+            $("#submitBtn").click(function () {
+                saveResponse();
+                showCompletion();
+            });
+        });
+
+        function startQuiz() {
+            // Hide the start section
+            document.getElementById("startQuiz").classList.remove("d-flex")
+            $("#startQuiz").css("display", "none");
+            // Show the first question
+            $(".question").show();
+            shuffleQuestions();
+            loadQuestion();
+        }
+
+        function shuffleQuestions() {
+            const importantQuestions = allQuestions.filter(question => question.important);
+            const otherQuestions = allQuestions.filter(question => !question.important);
+
+            // Shuffle important questions
+            const shuffledImportantQuestions = importantQuestions.sort(() => Math.random() - 0.5);
+
+            // Shuffle other questions
+            const shuffledOtherQuestions = otherQuestions.sort(() => Math.random() - 0.5);
+
+            // Concatenate shuffled important questions with other questions
+            shuffledQuestions = shuffledImportantQuestions.concat(shuffledOtherQuestions);
+        }
+
+        function loadQuestion() {
+            if (currentQuestionIndex < shuffledQuestions.length && currentQuestionIndex < questionLimit) {
+                const question = shuffledQuestions[currentQuestionIndex];
+                console.log(question.answer)
+                $("#question").text(question.question);
+                $("#questionImg").attr('src', question.imageURL);
+
+                let optionsHtml = "";
+                question.options.forEach(option => {
+                    optionsHtml += `
+                    <div class="form-check bg-none mt-3 rounded w-50">                        
+                            <input class="form-check-input" type="radio" name="option" id="${option}" value="${option}">                        
+                            <label class="form-check-label w-100 rounded p-3" for="${option}">${option}</label>                                           
+                    </div>`;
+                });
+
+                $("#options").html(optionsHtml);
+                $(".question").show();
+                if (currentQuestionIndex == 4) {
+                    $("#nextBtn").hide();
+                    $("#submitBtn").show();
+                } else {
+                    $("#nextBtn").show();
+                    $("#submitBtn").hide();
+                }
+
+                // Disable the Next button initially
+                $("#nextBtn").prop("disabled", true);
+                $("#submitBtn").prop("disabled", true);
+
+                // Enable Next button only if at least one option is selected
+                $('input[name="option"]').change(function () {
+                    $("#nextBtn").prop("disabled", false);
+                    $("#submitBtn").prop("disabled", false);
+                });
+            } else {
+                showCompletion();
+            }
+        }
+
+        function saveResponse() {
+            let selected = [];
+            $('input[name="option"]:checked').each(function () {
+                selected.push($(this).val());
+            });
+            selectedOptions[currentQuestionIndex] = selected.length > 0 ? selected : null;
+
+            // Update the score if the selected option is correct
+            const question = shuffledQuestions[currentQuestionIndex];
+            if (selected.includes(question.answer)) {
+                score++;
+            }
+        }
+
+        function showCompletion() {
+            $("#score").text(`${score}/${questionLimit}`); // Display the score
+            $("#completion").show();
+            $(".question").hide();
+        }
+    </script>
+</body>
+
+</html>

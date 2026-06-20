@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Your head content here -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Button Grid</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+            justify-content: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+        #button-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 10px;
+        }
+        .button-row {
+            display: flex;
+        }
+        .button {
+            margin: 10px;
+            padding: 11px 23px;
+            background-color: #FF0000;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        #hidden-buttons {
+            display: none;
+            /* flex-direction: column; */
+            align-items: flex-end;
+            /* margin-right: 30px; */
+            margin-top: 10px;
+            justify-content: center;
+        }
+        .circular-button {
+            margin: 10px;
+            width: 42px;
+            /* Adjust the width to make it circular */
+            height: 42px;
+            /* Same as width for a perfect circle */
+            background-color: #3498db;
+            color: #fff;
+            border: none;
+            border-radius: 50%;
+            /* Makes it a circle */
+            cursor: pointer;
+        }
+        #image-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 75vw;
+            height: 70vh;
+            position: relative;
+            display: none;
+            left: 12%;
+        }
+        #image-display {
+            height: 100%;
+            object-fit: contain;
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            max-width: 100%;
+        }
+        .button.highlighted-button,
+        .circular-button.highlighted-button {
+            background-color: #FF0000;
+            /* Change the background color to the desired highlight color */
+        }
+        .back-button {
+            position: absolute;
+            top: 5px;
+            left: 6px;
+            background: url(https://static.virtubox.io/project/file/20231012-072021-ymsa-left-arrow.png) no-repeat center;
+            background-size: contain;
+            width: 70px;
+            height: 60px;
+            cursor: pointer;
+            border: none;
+        }
+        .pinned {
+            position: fixed;
+            left: 1%;
+            top: 60%;
+            max-width: 20vw;
+            max-height: 20vh;
+            background: transparent;
+        }
+        .pinned img {
+            max-width: 100%;
+            max-height: 100%;
+        }
+        .comparison {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(255, 255, 255, 0.9);
+            z-index: 999;
+        }
+        .comparison img {
+            width: 50%;
+            height: 100%;
+            object-fit: contain;
+        }
+        .image-containerComparison {
+            width: 50%;
+            height: 100%;
+            overflow: hidden;
+            position: relative;
+        }
+        .image-containerComparison img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+    </style>
+</head>
+<body>
+    <button class="back-button" onclick="goBack()"></button>
+    <div class="pinned" style="display: none;">
+        <img id="pinnedImage" src="" alt="Pinned Image">
+    </div>
+    <div id="button-container">
+        <div class="button-row">
+            <button class="button" onclick="showContent(1)">Studio</button>
+            <button class="button" onclick="showContent(2)">One Bed</button>
+            <button class="button" onclick="showContent(3)">Two Bed</button>
+            <button class="button" onclick="showContent(4)">Two Bed with Study</button>
+        </div>
+        <div class="button-row">
+            <button class="button" onclick="showContent(5)">Three Bed</button>
+            <button class="button" onclick="showContent(6)">Three Bed with Study</button>
+            <button class="button" onclick="showContent(7)">Four Bed with Staff</button>
+            <button class="button" onclick="showContent(8)">Loft</button>
+        </div>
+    </div>
+    <div id="hidden-buttons">
+        <!-- Circular buttons for Button 1 -->
+        <button class="circular-button" data-button="1"
+            onclick="showImage('https://static.virtubox.io/project/file/20240117-193328-icwd-nikoo-vi-unit-plans-abc-01.png')">A1</button>
+        <!-- Circular buttons for Button 2 -->
+        <button class="circular-button" data-button="2"
+            onclick="showImage('https://static.virtubox.io/project/file/20240117-193632-pjer-nikoo-vi-unit-plans-abc-02.png')">B1</button>
+        <button class="circular-button" data-button="2"
+            onclick="showImage('https://static.virtubox.io/project/file/20240117-193633-3xp5-nikoo-vi-terrace-unit-plans-abc-01.png')">B1A</button>
+        <!-- Circular buttons for Button 3 -->
+        <button class="circular-button" data-button="3"
+            onclick="showImage('https://static.virtubox.io/project/file/20240117-185039-iwrk-nikoo-vi-unit-plans-abc-03.png')">D1</button>
+        <button class="circular-button" data-button="3"
+            onclick="showImage('https://static.virtubox.io/project/file/20240117-185041-end0-nikoo-vi-unit-plans-abc-04.png')">D1</button>
+        <button class="circular-button" data-button="3"
+            onclick="showImage('https://static.virtubox.io/project/file/20240117-185052-wm0r-nikoo-vi-terrace-unit-plans-abc-02.png')">D1B</button>
+        <button class="circular-button" data-button="3"
+            onclick="showImage('https://static.virtubox.io/project/file/20240117-185044-w9zv-nikoo-vi-unit-plans-abc-05.png')">D2</button>
+        <button class="circular-button" data-button="3"
+            onclick="showImage('https://static.virtubox.io/project/file/20240117-185046-tldm-nikoo-vi-unit-plans-abc-06.png')">D2</button>
+        <button class="circular-button" data-button="3"
+            onclick="showImage('https://static.virtubox.io/project/file/20240117-185049-ttc6-nikoo-vi-unit-plans-abc-07.png')">D3</button>
+        <button class="circular-button" data-button="3"
+            onclick="showImage('https://static.virtubox.io/project/file/20240117-185051-qngh-nikoo-vi-unit-plans-abc-08.png')">D3</button>
+        <button class="circular-button" data-button="3"
+            onclick="showImage('https://static.virtubox.io/project/file/20240117-185056-qbvp-nikoo-vi-terrace-unit-plans-abc-03.png')">D3B</button>
+        <!-- Circular buttons for Button 4 -->
+        <button class="circular-button" data-button="4"
+            onclick="showImage('https://static.virtubox.io/project/file/20240117-190215-cxrr-nikoo-vi-terrace-unit-plans-abc-04.png')">F2A</button>
+        <button class="circular-button" data-button="4"
+            onclick="showImage('https://static.virtubox.io/project/file/20240117-190219-b7qq-nikoo-vi-terrace-unit-plans-abc-05.png')">F2B</button>
+        <button class="circular-button" data-button="4"
+            onclick="showImage('https://static.virtubox.io/project/file/20240117-190220-8ox2-nikoo-vi-terrace-unit-plans-abc-06.png')">F2B</button>
+        <button class="circular-button" data-button="4"
+            onclick="showImage('https://static.virtubox.io/project/file/20240117-190224-hllw-nikoo-vi-terrace-unit-plans-abc-07.png')">F2B</button>
+        <button class="circular-button" data-button="4"
+            onclick="showImage('https://static.virtubox.io/project/file/20240117-190211-juow-nikoo-vi-terrace-unit-plans-abc-08.png')">F2B</button>
+        <button class="circular-button" data-button="4"
+            onclick="showImage('https://static.virtubox.io/project/file/20240117-190214-h1ah-nikoo-vi-terrace-unit-plans-abc-09.png')">F2B</button>
+        <button class="circular-button" data-button="4"
+            onclick="showImage('https://static.virtubox.io/project/file/20240117-190201-aeia-nikoo-vi-unit-plans-abc-09.png')">F2</button>
+        <button class="circular-button" data-button="4"
+            onclick="showImage('https://static.virtubox.io/project/file/20240117-190200-k0dd-nikoo-vi-unit-plans-abc-10.png')">F2</button>
+        <button class="circular-button" data-button="4"
+            onclick="showImage('https://static.virtubox.io/project/file/20240117-190202-fjze-nikoo-vi-unit-plans-abc-11.png')">F2</button>
+        <button class="circular-button" data-button="4"
+            onclick="showImage('https://static.virtubox.io/project/file/20240117-190205-8htp-nikoo-vi-unit-plans-abc-12.png')">F2</button>
+        <button class="circular-button" data-button="4"
+            onclick="showImage('https://static.virtubox.io/project/file/20240117-190206-cokk-nikoo-vi-unit-plans-abc-13.png')">F2</button>
+        <button class="circular-button" data-button="4"
+            onclick="showImage('https://static.virtubox.io/project/file/20240117-190209-6vm7-nikoo-vi-unit-plans-abc-14.png')">F2</button>
+        <!-- ... (Button 4 circular buttons, as needed) -->
+        <!-- Circular buttons for Button 5 -->
+        <button class="circular-button" data-button="5"
+            onclick="showImage('https://static.virtubox.io/project/file/20240117-192146-qcyw-nikoo-vi-terrace-unit-plans-abc-10.png')">G1A</button>
+        <button class="circular-button" data-button="5"
+            onclick="showImage('https://static.virtubox.io/project/file/20240117-192152-hspi-nikoo-vi-unit-plans-abc-15.png')">G1</button>
+        <button class="circular-button" data-button="5"
+            onclick="showImage('https://static.virtubox.io/project/file/20240117-192156-ej6e-nikoo-vi-unit-plans-abc-16.png')">G5</button>
+        <button class="circular-button" data-button="5"
+            onclick="showImage('https://static.virtubox.io/project/file/20240117-192201-wd9g-nikoo-vi-unit-plans-abc-17.png')">G5</button>
+        <button class="circular-button" data-button="5"
+            onclick="showImage('https://static.virtubox.io/project/file/20240117-192147-pycs-nikoo-vi-terrace-unit-plans-abc-11.png')">G5B</button>
+        <button class="circular-button" data-button="5"
+            onclick="showImage('https://static.virtubox.io/project/file/20240117-192143-9txq-nikoo-vi-unit-plans-abc-18.png')">G6</button>
+        <button class="circular-button" data-button="5"
+            onclick="showImage('https://static.virtubox.io/project/file/20240117-192151-u6l1-nikoo-vi-terrace-unit-plans-abc-12.png')">G6A</button>
+        <!-- ... (Button 5 circular buttons, as needed) -->
+        <!-- Circular buttons for Button 6 -->
+        <button class="circular-button" data-button="6"
+            onclick="showImage('https://static.virtubox.io/project/file/20240117-191635-4fpt-nikoo-vi-terrace-unit-plans-abc-13.png')">H1A</button>
+        <button class="circular-button" data-button="6"
+            onclick="showImage('https://static.virtubox.io/project/file/20240117-191632-g598-nikoo-vi-unit-plans-abc-19.png')">H1</button>
+        <button class="circular-button" data-button="6"
+            onclick="showImage('https://static.virtubox.io/project/file/20240117-191637-xycg-nikoo-vi-terrace-unit-plans-abc-14.png')">H3A</button>
+        <button class="circular-button" data-button="6"
+            onclick="showImage('https://static.virtubox.io/project/file/20240117-191630-wm36-nikoo-vi-unit-plans-abc-20.png')">H3</button>
+        <!-- ... (Button 6 circular buttons, as needed) -->
+        <!-- Circular buttons for Button 7 -->
+        <button class="circular-button" data-button="7"
+            onclick="showImage('https://static.virtubox.io/project/file/20240117-193913-9ycl-nikoo-vi-unit-plans-abc-21.png')">J1</button>
+        <button class="circular-button" data-button="7"
+            onclick="showImage('https://static.virtubox.io/project/file/20240117-193911-zseo-nikoo-vi-terrace-unit-plans-abc-15.png')">J1A</button>
+        <!-- ... (Button 7 circular buttons, as needed) -->
+        <!-- Circular buttons for Button 8 -->
+        <button class="circular-button" data-button="8"
+            onclick="showImage('https://static.virtubox.io/project/file/20240117-194115-kgtk-nikoo-vi-unit-plans-abc-22.png')">L1</button>
+        <button class="circular-button" data-button="8"
+            onclick="showImage('https://static.virtubox.io/project/file/20240117-194117-c6lg-nikoo-vi-unit-plans-abc-23.png')">L1</button>
+        <button class="circular-button" data-button="8"
+            onclick="showImage('https://static.virtubox.io/project/file/20240117-194119-s5kl-nikoo-vi-unit-plans-abc-24.png')">L2</button>
+        <button class="circular-button" data-button="8"
+            onclick="showImage('https://static.virtubox.io/project/file/20240117-194122-3tt5-nikoo-vi-unit-plans-abc-25.png')">L2</button>
+        <!-- ... (Button 8 circular buttons, as needed) -->
+        <!-- Add more circular buttons as needed -->
+    </div>
+    <div id="image-container">
+        <img id="image-display" src="placeholder.jpg" alt="Image Display" onclick="clickImage()">
+    </div>
+    <div class="comparison" id="comparison-container">
+
+        <div class="image-containerComparison">
+            <button class="back-button" onclick="hideComparison()"></button>
+            <img id="image-comparison-1" src="placeholder.jpg" alt="Image 1">
+        </div>
+        <div class="image-containerComparison">
+            <img id="image-comparison-2" src="placeholder.jpg" alt="Image 2">
+        </div>
+    </div>
+    <script>
+        var imageComparisonArray = [];
+        function showContent(buttonNumber) {
+            // Hide all circular buttons
+            var circularButtons = document.querySelectorAll(".circular-button");
+            for (var i = 0; i < circularButtons.length; i++) {
+                circularButtons[i].style.display = "none";
+            }
+            // Show the circular buttons based on the buttonNumber
+            var circularButtonsToShow = document.querySelectorAll(".circular-button[data-button='" + buttonNumber + "']");
+            for (var i = 0; i < circularButtonsToShow.length; i++) {
+                circularButtonsToShow[i].style.display = "block";
+            }
+            // Highlight the clicked button and remove the highlight from others
+            var buttons = document.querySelectorAll(".button");
+            for (var i = 0; i < buttons.length; i++) {
+                if (i + 1 === buttonNumber) {
+                    buttons[i].classList.add("highlighted-button");
+                } else {
+                    buttons[i].classList.remove("highlighted-button");
+                }
+            }
+            // Highlight the circular buttons for the selected category and add border
+            var innerButtons = document.querySelectorAll(".circular-button");
+            for (var i = 0; i < innerButtons.length; i++) {
+                if (innerButtons[i].getAttribute("data-button") == buttonNumber) {
+                    innerButtons[i].classList.add("highlighted-button");
+                    innerButtons[i].style.border = "2px solid green"; // Add border
+                } else {
+                    innerButtons[i].classList.remove("highlighted-button");
+                    innerButtons[i].style.border = "none"; // Remove border
+                }
+            }
+            var hiddenButtons = document.getElementById("hidden-buttons");
+            hiddenButtons.style.display = "flex";
+            var imageContainer = document.getElementById("image-container");
+            imageContainer.style.display = "none"; // Hide the image
+        }
+        function showImage(imageSource) {
+            var imageDisplay = document.getElementById("image-display");
+            var imageContainer = document.getElementById("image-container");
+            var pinnedImage = document.getElementById("pinnedImage");
+            var pinnedContainer = document.querySelector(".pinned");
+            imageDisplay.src = imageSource;
+            imageContainer.style.display = "flex"; // Show the image
+        }
+        function clickImage() {
+            var imageDisplay = document.getElementById("image-display");
+            var pinnedImage = document.getElementById("pinnedImage");
+            var pinnedContainer = document.querySelector(".pinned");
+            imageComparisonArray.push(imageDisplay.src);
+            pinnedImage.src = imageDisplay.src;
+            pinnedContainer.style.display = "block";
+            if (imageComparisonArray.length === 2) {
+                showComparisonView(imageComparisonArray[0], imageComparisonArray[1]);
+            }
+        }
+        function showComparisonView(image1, image2) {
+            var comparisonContainer = document.getElementById("comparison-container");
+            var imageComparison1 = document.getElementById("image-comparison-1");
+            var imageComparison2 = document.getElementById("image-comparison-2");
+            imageComparison1.src = image1;
+            imageComparison2.src = image2;
+            comparisonContainer.style.display = "flex";
+        }
+        function hideComparison() {
+            var comparisonContainer = document.getElementById("comparison-container");
+            var pinnedContainer = document.querySelector(".pinned");
+            comparisonContainer.style.display = "none";
+            pinnedContainer.style.display = "none";
+            imageComparisonArray = [];
+        }
+        function uploadImage() {
+            var imageUpload = document.getElementById("image-upload");
+            imageUpload.click();
+            imageUpload.addEventListener("change", function () {
+                var imageDisplay = document.getElementById("image-display");
+                var imageContainer = document.getElementById("image-container");
+                var selectedImage = imageUpload.files[0];
+                if (selectedImage) {
+                    var imageURL = URL.createObjectURL(selectedImage);
+                    imageDisplay.src = imageURL;
+                    imageContainer.style.display = "flex"; // Show the uploaded image
+                }
+            });
+        }
+        // Update Your product ID Here 
+        function goBack() {
+            VirtuBox.execute('open', '{"action":"product","id":141319}');
+        }
+    </script>
+</body>
+
+</html>

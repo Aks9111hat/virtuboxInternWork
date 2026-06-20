@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0 user-scalable=no">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <title>Document</title>
+    <style>
+        body,
+        html {
+            width: 100%;
+            height: 100%;
+            padding: 0;
+            margin: 0;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="w-100 h-100 d-flex">
+        <div id="buttonsReq" class="w-25 h-100 d-flex flex-column px-2"></div>
+        <div id="imagesForButton" class="w-50 h-100 d-flex flex-wrap px-1"></div>
+        <img src="" alt="" id="imageForCatagory" class="w-25 h-100">
+    </div>
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script>
+        const fashionImage = [
+            {
+                buttonName: "Men",
+                imagesThis: [
+                    "https://static.virtubox.io/project/file/20240614-101329-zb0e-saloon-spa.png",
+                    "https://static.virtubox.io/project/file/20240614-101329-uiou-women.png",
+                    "https://static.virtubox.io/project/file/20240614-101329-lsxa-lingerie.png",
+                    "https://static.virtubox.io/project/file/20240614-101328-uz76-men.png",
+                    "https://static.virtubox.io/project/file/20240614-101328-bi5j-image-4.png",
+                    "https://static.virtubox.io/project/file/20240614-101327-azd1-fragrance.png",
+                ],
+                sideImage: "https://static.virtubox.io/project/file/20240614-101328-bi5j-image-4.png",
+            },
+            {
+                buttonName: "Women",
+                imagesThis: [
+                    "https://static.virtubox.io/project/file/20240614-101327-orns-footwear.png",
+                    "https://static.virtubox.io/project/file/20240614-101326-eykp-entertainment-food.png",
+                    "https://static.virtubox.io/project/file/20240614-101326-pjtn-clothing.png",
+                    "https://static.virtubox.io/project/file/20240614-101326-to77-beauty-wellness.png",
+                    "https://static.virtubox.io/project/file/20240614-101325-rqjr-bags-accessories.png",
+                    "https://static.virtubox.io/project/file/20240614-101325-iprg-all-categories.png",
+                ],
+                sideImage: "https://static.virtubox.io/project/file/20240614-101326-pjtn-clothing.png",
+            },
+            {
+                buttonName: "allCatagories",
+                imagesThis: [
+                    "https://static.virtubox.io/project/file/20240614-101329-zb0e-saloon-spa.png",
+                    "https://static.virtubox.io/project/file/20240614-101329-uiou-women.png",
+                    "https://static.virtubox.io/project/file/20240614-101329-lsxa-lingerie.png",
+                    "https://static.virtubox.io/project/file/20240614-101328-uz76-men.png",
+                    "https://static.virtubox.io/project/file/20240614-101328-bi5j-image-4.png",
+                    "https://static.virtubox.io/project/file/20240614-101327-azd1-fragrance.png",
+                ],
+                sideImage: "https://static.virtubox.io/project/file/20240614-101327-azd1-fragrance.png",
+            },
+            {
+                buttonName: "Entertainment",
+                imagesThis: [
+                    "https://static.virtubox.io/project/file/20240614-101327-orns-footwear.png",
+                    "https://static.virtubox.io/project/file/20240614-101326-eykp-entertainment-food.png",
+                    "https://static.virtubox.io/project/file/20240614-101326-pjtn-clothing.png",
+                    "https://static.virtubox.io/project/file/20240614-101326-to77-beauty-wellness.png",
+                    "https://static.virtubox.io/project/file/20240614-101325-rqjr-bags-accessories.png",
+                    "https://static.virtubox.io/project/file/20240614-101325-iprg-all-categories.png",
+                ],
+                sideImage: "https://static.virtubox.io/project/file/20240614-101325-rqjr-bags-accessories.png",
+            },
+        ]
+        let buttonsRequired = "";
+        fashionImage.forEach(myFunction = (item, key) => {
+            document.querySelector("#buttonsReq").innerHTML += `<button class="w-100 my-2 rounded border-0" style="height:inherit" onclick="imageRender('${item.buttonName}')">${item.buttonName}</button>`;
+        });
+        const imageRender = (buttonOption) => {
+            const selectedCategory = fashionImage.find(item => item.buttonName === buttonOption);
+            if (selectedCategory) {
+                const imagesForButton = selectedCategory.imagesThis.map(imageUrl => `<img src="${imageUrl}" class="h-50" style="width:33.33%">`).join('');
+                $('#imageForCatagory').attr('src', selectedCategory.sideImage);
+                $("#imagesForButton").html(imagesForButton);
+            }
+        }
+        imageRender(fashionImage[0].buttonName)
+    </script>
+</body>
+
+</html>

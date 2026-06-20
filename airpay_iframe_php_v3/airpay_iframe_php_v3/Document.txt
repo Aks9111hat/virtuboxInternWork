@@ -1,0 +1,16 @@
+This file is an annex technical guide for integration of Iframe airpay Kit. Please refer to below guidelines for integration.
+
+PHP Kit
+Following changes need to be made in 
+
+
+sendtoairpay.php.
+
+1. You required to add target tag in the form.
+   target="airpayiframe"
+2. Need to add following additional variable. <input type="hidden" name="kittype" value="iframe">
+3. Add iframe tag <iframe name="airpayiframe" width="800px" height="600px"></iframe>
+
+
+Please find attached example sendtoairpay.php 
+Note: This kit has to be used along with PHP airpay kit available in merchant panel.

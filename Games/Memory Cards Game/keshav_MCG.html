@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="utf-8" />
+    <title>Keshav_MCG</title>
+    <!-- <link rel="stylesheet" href="style1.css" /> -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        p {
+            font-size: 20px;
+        }
+
+        .game1_2 {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background: linear-gradient(to right, #303131, #ff8001, #8a8b8b);
+        }
+
+        ::selection {
+            color: #fff;
+            background: #02f1f5;
+        }
+
+        .wrapper1_2 {
+            padding: 25px;
+            background: #ffffff;
+            border-radius: 25px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1);
+        }
+
+        .cards_1_2,
+        .card1_2,
+        .view,
+        .details,
+        p {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cards_1_2 {
+            height: 400px;
+            width: 400px;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+
+        .cards_1_2 .card1_2 {
+            cursor: pointer;
+            list-style: none;
+            user-select: none;
+            position: relative;
+            perspective: 1000px;
+            transform-style: preserve-3d;
+            height: calc(100% / 4 - 10px);
+            width: calc(100% / 4 - 10px);
+        }
+
+        .card1_2.shake {
+            animation: shake 0.35s ease-in-out;
+        }
+
+        @keyframes shake {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            20% {
+                transform: translateX(-13px);
+            }
+
+            40% {
+                transform: translateX(13px);
+            }
+
+            60% {
+                transform: translateX(-8px);
+            }
+
+            80% {
+                transform: translateX(8px);
+            }
+        }
+
+        .cards_1_2 .card1_2 .view {
+            width: 100%;
+            height: 100%;
+            user-select: none;
+            pointer-events: none;
+            position: absolute;
+            background: #fff;
+            border-radius: 25px;
+            backface-visibility: hidden;
+            transition: transform 0.25s linear;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .card1_2:hover {
+            border-radius: 25px;
+            outline: #000000 solid 2px;
+        }
+
+        .card1_2 .front-view img {
+            max-width: 17px;
+        }
+
+        .card1_2 .back-view {
+            transform: rotateY(-180deg);
+        }
+
+        .card1_2 .back-view img {
+            max-width: 40px;
+        }
+
+        .card1_2.flip .front-view {
+            transform: rotateY(180deg);
+        }
+
+        .card1_2.flip .back-view {
+            transform: rotateY(0);
+        }
+
+        .details {
+            width: 100%;
+            margin-top: 12px;
+            padding: 0 20px;
+            border-radius: 7px;
+            background: #fff;
+            height: calc(100% / 4 - 30px);
+            justify-content: space-between;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .details p {
+            font-size: 18px;
+            height: 17px;
+            padding-right: 18px;
+            border-right: 1px solid #ccc;
+        }
+
+        .details p span {
+            margin-left: 8px;
+        }
+
+        .details p b {
+            font-weight: 500;
+        }
+
+        .details button {
+            cursor: pointer;
+            font-size: 14px;
+            color: #020202;
+            border-radius: 4px;
+            padding: 4px 11px;
+            background: #fff;
+            border: 2px solid #000000;
+            transition: 0.3s ease;
+        }
+
+        .details button:hover {
+            color: #fff;
+            background: #000000;
+        }
+
+        @media screen and (max-width: 700px) {
+            .cards_1_2 {
+                height: 350px;
+                width: 350px;
+            }
+
+            .card1_2 .front-view img {
+                max-width: 16px;
+            }
+
+            .card1_2 .back-view img {
+                max-width: 40px;
+            }
+        }
+
+        @media screen and (max-width: 530px) {
+            .cards_1_2 {
+                height: 300px;
+                width: 300px;
+            }
+
+            .card1_2 .back-view img {
+                max-width: 35px;
+            }
+
+            .details {
+                margin-top: 10px;
+                padding: 0 15px;
+                height: calc(100% / 4 - 10px);
+            }
+
+            .details p {
+                height: 15px;
+                font-size: 17px;
+                padding-right: 13px;
+            }
+
+            .details button {
+                font-size: 13px;
+                padding: 5px 10px;
+                border: none;
+                color: #fff;
+                background: #000000;
+            }
+        }
+
+        .gmover {
+            color: red;
+            text-align: center;
+            font-size: larger;
+        }
+
+        .gmwon {
+            color: rgb(0, 255, 0);
+            text-align: center;
+            font-size: larger;
+        }
+
+        .score_list {
+            height: 30rem;
+            width: 25rem;
+            position: absolute;
+            z-index: 99;
+            background-color: #020202;
+            color: crimson;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-around;
+            align-items: center;
+            text-align: center;
+
+
+        }
+
+        h4 {
+            padding-top: 10rem;
+        }
+    </style>
+</head>
+
+<body class="game1_2">
+    <div class="wrapper1_2">
+        <div id="score_list">
+            <h2>SCORECARD</h2>
+        </div>
+        <div class="gmover" id="gmover"></div>
+        <div class="gmwon" id="gmwon"></div>
+        <ul class="cards_1_2" id="cards_1_2">
+
+        </ul>
+        <div class="details">
+            <p class="time">
+                Time: <span><b>20</b>s</span>
+            </p>
+            <p class="flips">
+                Flips: <span><b>0</b></span>
+            </p>
+            <button>Retry</button>
+        </div>
+    </div>
+    <script>
+        const timeTag = document.querySelector(".time b"),
+            flipsTag = document.querySelector(".flips b"),
+            refreshBtn = document.querySelector(".details button"),
+            scorecard = document.getElementById("score_list");
+        let maxTime = 45;
+        let timeLeft = maxTime;
+        let flips = 0;
+        let matchedCard = 0;
+        let disableDeck = false;
+        let isPlaying = false;
+        let cardOne, cardTwo, timer;
+        let card = '';
+        let arr1 = ['https://static.virtubox.io/project/file/20240214-102321-0hzp-img-1.png',
+            'https://static.virtubox.io/project/file/20240214-102321-nopq-img-2.png',
+            'https://static.virtubox.io/project/file/20240214-102322-zurd-img-3.png',
+            'https://static.virtubox.io/project/file/20240214-102322-zfwg-img-4.png',
+            'https://static.virtubox.io/project/file/20240214-102322-xle4-img-5.png',
+            'https://static.virtubox.io/project/file/20240214-102322-ykyi-img-6.png',
+            'https://static.virtubox.io/project/file/20240214-102323-adlu-img-7.png',
+            'https://static.virtubox.io/project/file/20240214-102323-xjd7-img-8.png'];
+        let arr = [0, 1, 2, 3, 4, 5, 6, 7, 0, 1, 2, 3, 4, 5, 6, 7];
+        for (var i = 0; i < arr.length; i++) {
+            card = card + ` <li class="card1_2">
+                                <div class="view front-view">
+                                    <img src="https://static.virtubox.io/project/file/20240228-065536-w16l-keshav_mcg.png" alt="icon" />
+                                </div>
+                                <div class="view back-view">
+                                    <img src="" alt="card-img" />
+                                </div>
+                            </li>`
+        }
+        document.getElementById('cards_1_2').innerHTML = card;
+        const cards = document.querySelectorAll(".card1_2")
+        function initTimer() {
+            if (timeLeft <= 0) {
+                document.getElementById("gmover").innerHTML = "Game Over! Click Retry. ";
+                return clearInterval(timer);
+            }
+            timeLeft--;
+            timeTag.innerText = timeLeft;
+        }
+        function flipCard({ target: clickedCard }) {
+            console.log(111)
+            if (!isPlaying) {
+                isPlaying = true;
+                timer = setInterval(initTimer, 1000);
+            }
+            if (clickedCard !== cardOne && !disableDeck && timeLeft > 0) {
+                flips++;
+                flipsTag.innerText = flips;
+                clickedCard.classList.add("flip");
+                if (!cardOne) {
+                    return (cardOne = clickedCard);
+                }
+                cardTwo = clickedCard;
+                disableDeck = true;
+                let cardOneImg = cardOne.querySelector(".back-view img").src,
+                    cardTwoImg = cardTwo.querySelector(".back-view img").src;
+                matchCards(cardOneImg, cardTwoImg);
+            }
+        }
+        function matchCards(img1, img2) {
+            if (img1 === img2) {
+                matchedCard++;
+                if (matchedCard == 8 && timeLeft > 0) {
+                    var score = (45 - timeLeft) + flips;
+                    localStorage.setItem("Score", score);
+                    var fullName = localStorage.getItem("fullName");
+                    var gameData = {
+                        fullName: localStorage.getItem("fullName"),
+                        score: localStorage.getItem("Score")
+                    };
+                    var gameDataJSON = JSON.stringify(gameData);
+                    console.log("Game Data:", gameDataJSON);
+                    document.getElementById("gmwon").innerHTML = "YOU WON! YAY!";
+                    setTimeout(() => {
+                        scorecard.classList.add("score_list");
+                        scorecard.style.display = 'block';
+                        document.getElementById("score_list").innerHTML = `<h4>${fullName}:${score}</h4>`;
+
+                    }, 2000)
+                    return clearInterval(timer);
+                }
+                cardOne.removeEventListener("click", flipCard);
+                cardTwo.removeEventListener("click", flipCard);
+                cardOne = cardTwo = "";
+                return (disableDeck = false);
+            }
+            setTimeout(() => {
+                cardOne.classList.add("shake");
+                cardTwo.classList.add("shake");
+            }, 400);
+            setTimeout(() => {
+                cardOne.classList.remove("shake", "flip");
+                cardTwo.classList.remove("shake", "flip");
+                cardOne = cardTwo = "";
+                disableDeck = false;
+            }, 1200);
+        }
+        function shuffleCard() {
+            timeLeft = maxTime;
+            flips = matchedCard = 0;
+            cardOne = cardTwo = "";
+            clearInterval(timer);
+            timeTag.innerText = timeLeft;
+            flipsTag.innerText = flips;
+            disableDeck = isPlaying = false;
+            document.getElementById("gmover").innerHTML = "";
+            document.getElementById("gmwon").innerHTML = "";
+            // let arr = [1, 2, 3, 4, 5, 6, 7,8, 1, 2, 3, 4, 5, 6, 7,8];
+            arr.sort(() => (Math.random() > 0.5 ? 1 : -1));
+            cards.forEach((card1_2, i) => {
+                card1_2.classList.remove("flip");
+                let imgTag = card1_2.querySelector(".back-view img");
+                setTimeout(() => {
+                    imgTag.src = arr1[arr[i]];
+                }, 500);
+                card1_2.addEventListener("click", flipCard);
+            });
+        }
+        shuffleCard();
+        scorecard.style.display = "none";
+        var score_details = localStorage.getItem("scoresarray")
+        console.log(score_details);
+        var score_detailsjson = localStorage.getItem("scoresjson")
+        console.log(score_detailsjson);
+        // var fullName = localStorage.getItem("fullName");
+        // var gameData = {
+        //         fullName: localStorage.getItem("fullName"),
+        //         score: localStorage.getItem("Score")
+        //     };
+        //     var gameDataJSON = JSON.stringify(gameData);
+        //     console.log("Game Data:", gameDataJSON);
+        // console.log("Retrieved fullName:", fullName);
+        refreshBtn.addEventListener("click", shuffleCard);
+        cards.forEach((card1_2) => {
+            card1_2.addEventListener("click", flipCard);
+        });
+
+    </script>
+</body>
+
+</html>

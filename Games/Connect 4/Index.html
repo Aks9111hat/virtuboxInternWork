@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connect 4 Game</title>
+
+    <style>
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background: url(assets/4238568.jpg);
+            background-size: cover;
+        }
+
+        .connect4 {
+            text-align: center;
+        }
+
+        .board {
+            display: grid;
+            grid-template-columns: repeat(7, 3.125em);
+            grid-template-rows: repeat(6, 3.125em);
+            gap: 1em;
+            /* background-color: #3498db; */
+            background: radial-gradient(rgb(60, 60, 255), rgb(255, 47, 255));
+            padding: 1em;
+            border-radius: 5%;
+            border-style: solid;
+            border-top: none;
+        }
+
+        .cell {
+            width: 3.125em;
+            height: 3.125em;
+            border-radius: 50%;
+            background-color: #ecf0f1;
+            cursor: pointer;
+        }
+
+        .player1 {
+            background-color: #e74c3c;
+        }
+
+        .player2 {
+            background-color: #fbff05;
+        }
+
+        #resetBtn {
+            margin-top: 1.125em;
+            font-weight: bold;
+            color: black;
+            background: linear-gradient(rgb(60, 60, 255), rgb(255, 47, 255));
+            border: none;
+            border-radius: 5px;
+            padding: 0.5em;
+            cursor: pointer;
+        }
+
+        #resetBtn:hover {
+            background: rgb(138, 138, 255);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="connect4">
+        <div class="plyrturn" id="plyrturn"></div>
+        <div class="board" id="board"></div>
+        <button onclick="resetGame()" id="resetBtn">Reset Game</button>
+    </div>
+    <script>
+        const board = document.getElementById("board");
+        const resetButton = document.querySelector("button");
+        const ROWS = 6;
+        const COLS = 7;
+        let currentPlayer = 1;
+        let gameBoard = [];
+        function createBoard() {
+            for (let row = 0; row < ROWS; row++) {
+                gameBoard[row] = [];
+                for (let col = 0; col < COLS; col++) {
+                    const cell = document.createElement("div");
+                    cell.classList.add("cell");
+                    cell.setAttribute("data-row", row);
+                    cell.setAttribute("data-col", col);
+                    cell.addEventListener("click", handleMove);
+                    board.appendChild(cell);
+                    gameBoard[row][col] = 0;
+                }
+            }
+        }
+
+        function handleMove(event) {
+            const col = parseInt(event.target.dataset.col);
+            const row = getEmptyRow(col);
+
+            if (row !== -1) {
+                const cell = document.querySelector(`[data-row="${row}"][data-col="${col}"]`);
+                cell.classList.add(`player${currentPlayer}`);
+                gameBoard[row][col] = currentPlayer;
+
+                if (checkWin(row, col)) {
+                    alert(`Player ${currentPlayer} wins!`);
+                    resetGame();
+                    return;
+                }
+
+                if (checkDraw()) {
+                    alert("It's a draw!");
+                    resetGame();
+                    return;
+                }
+
+                currentPlayer = 3 - currentPlayer; // Switch player (1 -> 2, 2 -> 1)
+            }
+        }
+
+        function getEmptyRow(col) {
+            for (let row = ROWS - 1; row >= 0; row--) {
+                if (gameBoard[row][col] === 0) {
+                    return row;
+                }
+            }
+            return -1; // Column is full
+        }
+
+        function checkWin(row, col) {
+            return (
+                checkDirection(row, col, 0, 1) || // Horizontal
+                checkDirection(row, col, 1, 0) || // Vertical
+                checkDirection(row, col, 1, 1) || // Diagonal /
+                checkDirection(row, col, -1, 1)   // Diagonal \
+            );
+        }
+
+        function checkDirection(row, col, rowIncrement, colIncrement) {
+            const player = gameBoard[row][col];
+            let count = 1;
+
+            // Check in one direction
+            for (let i = 1; i < 4; i++) {
+                const newRow = row + i * rowIncrement;
+                const newCol = col + i * colIncrement;
+
+                if (newRow >= 0 && newRow < ROWS && newCol >= 0 && newCol < COLS && gameBoard[newRow][newCol] === player) {
+                    count++;
+                } else {
+                    break;
+                }
+            }
+
+            // Check in the opposite direction
+            for (let i = 1; i < 4; i++) {
+                const newRow = row - i * rowIncrement;
+                const newCol = col - i * colIncrement;
+
+                if (newRow >= 0 && newRow < ROWS && newCol >= 0 && newCol < COLS && gameBoard[newRow][newCol] === player) {
+                    count++;
+                } else {
+                    break;
+                }
+            }
+
+            return count >= 4;
+        }
+
+        function checkDraw() {
+            for (let col = 0; col < COLS; col++) {
+                if (gameBoard[0][col] === 0) {
+                    return false; // There is an empty cell, the game is not a draw
+                }
+            }
+            return true; // All cells are filled, the game is a draw
+        }
+
+        function resetGame() {
+            board.innerHTML = "";
+            createBoard();
+            currentPlayer = 1;
+        }
+
+        createBoard();
+
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Memory Card Game</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Times New Roman", Times, serif;
+        }
+
+        .details1_2 {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: linear-gradient(to right, #acece5, #02f1f5, #acece5);
+        }
+
+        .wrapper1_2 {
+            background-color: #fff;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 80%;
+            max-width: 800px;
+            border-radius: 30px;
+        }
+
+        .instruct1_2 {
+            flex: 3;
+            background: #02f1f5;
+            border-radius: 30px;
+            text-align: center;
+            color: #000000;
+        }
+
+        .info1_2 {
+            flex: 1;
+            margin-left: 20px;
+        }
+
+        .form1_2 {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .enquiry_data {
+            height: 5vh;
+            width: 20vw;
+            padding: 10px;
+            border: 1px solid #000000;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        .enquiry_data:focus {
+            outline: none;
+            box-shadow: 0 0 3px 1px rgba(0, 127, 255, 0.5);
+        }
+
+        .btn1_2 {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .button1_2 {
+            width: 20vw;
+            height: 50px;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            background-color: #02f1f5;
+            color: #000000;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .button1_2:hover {
+            background-color: #00d3e0;
+        }
+
+        .button1_2:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+
+        .text1_2 {
+            padding: 30px 0px 20px 0px;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        img {
+            border-radius: 10px;
+        }
+
+        .alrtmsg {
+            color: red;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body class="details1_2">
+    <div class="wrapper1_2">
+        <div class="instruct1_2">
+            <div class="text1_2">
+                <h1>Welcome to the Memory Card Game!</h1>
+                <div class="gmply">
+                    <img src="https://static.virtubox.io/project/file/20240228-074157-qwkq-game-page1.png"
+                        alt="Game play image" width="200" height="200" />
+                    <img src="https://static.virtubox.io/project/file/20240228-074201-xan3-gmply.png"
+                        alt="Game play image" width="200" height="200" />
+                </div>
+                <h2>How to Play:</h2>
+                <p>● Click on any card to reveal its symbol.</p>
+                <p>● Click on a second card to reveal its symbol.</p>
+                <p> ● If the two cards match, they will stay face up, and you'll earn points. </p>
+                <p> ● If the two cards do not match, they will flip back face down, and you can try again. </p>
+                <p>● Continue this process until all pairs are matched.</p>
+            </div>
+        </div>
+        <div class="info1_2">
+            <form class="form1_2" action="">
+                <h1>Please enter your details to start the game</h1>
+                <label for="name">Name*</label>
+                <input type="text" id="fullName" class="enquiry_data" placeholder="John Doe" autocomplete="off"
+                    value="Akshat Srivastava" required />
+                <label for="email">Email Address*</label>
+                <input type="email" id="email" class="enquiry_data" placeholder="John.doe@virtubox.io" name="email"
+                    autocomplete="off" value="akshat.srivastava@virtubox.io" required />
+                <div class="btn1_2">
+                    <button type="submit" class="button1_2" id="Submit" value="Submit">Play Game!</button>
+                </div>
+            </form>
+            <div class="alrtmsg" id="alrtmsg"></div>
+        </div>
+    </div>
+    <script>
+        var score_details = [];
+        var submitButton = document.getElementById("Submit");
+        submitButton.addEventListener("click", function (event) {
+            event.preventDefault();
+            var fullname = document.getElementById("fullName").value;
+            var email = document.getElementById("email").value;
+            var emailRegex = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/;
+            if (fullname === "" || !emailRegex.test(email)) {
+                // if (fullname === "" || email === "") {
+                document.getElementById("alrtmsg").innerHTML = "Please fill in all the required fields with valid information before playing the game.";
+                setTimeout(() => { document.getElementById("alrtmsg").innerHTML = ""; }, 4000);
+            } else {
+                console.log("Full Name:", fullname);
+                console.log("Email:", email);
+                score_details.push([fullname, 0]);
+                var jsonScoreDetails = JSON.stringify(score_details);
+                localStorage.setItem("scoresjson", jsonScoreDetails);
+                localStorage.setItem("scoresarray", score_details);
+                console.log("Scores Details: ", score_details);
+                console.log("Scores Details: ", jsonScoreDetails);
+                localStorage.setItem("fullName", fullname);
+                // window.location.href = "keshav_MCG.html";
+            }
+        });
+    </script>
+</body>
+
+</html>
